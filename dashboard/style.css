@@ -995,3 +995,633 @@ td details pre {
     object-fit: contain;
     flex-shrink: 0;
 }
+
+/* ==========================================================
+   NANOBRICKS ENDPOINT360
+   PREMIUM SOFTWARE UI - v0.6.0 DESIGN PHASE 1
+   Cozy, Minimal, Aesthetic, Enterprise
+   ========================================================== */
+
+/* ---------- DESIGN SYSTEM ---------- */
+
+:root {
+    --background: #f6f8f6;
+    --sidebar: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #f1f7f4;
+
+    --border: #e7ede9;
+    --text: #243631;
+    --muted: #7b8a84;
+
+    --accent: #248a60;
+    --accent-dark: #176847;
+    --accent-soft: #e8f5ed;
+
+    --warning: #a97725;
+    --warning-soft: #fff6e8;
+
+    --danger: #bf5360;
+    --danger-soft: #fff0f1;
+
+    --neutral: #718397;
+    --neutral-soft: #eef2f6;
+
+    --premium-blue: #527eb8;
+    --premium-blue-soft: #edf4fc;
+    --premium-cream: #fbf8f2;
+
+    --radius: 18px;
+    --shadow: 0 8px 28px rgba(35, 62, 48, 0.035);
+}
+
+/* ---------- GLOBAL APPEARANCE ---------- */
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI Variable", "Segoe UI",
+                 -apple-system, BlinkMacSystemFont,
+                 Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    letter-spacing: -0.1px;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: #d4ede0;
+    color: #184a35;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #98c4ab;
+    outline-offset: 3px;
+}
+
+/* ---------- PREMIUM SIDEBAR ---------- */
+
+.sidebar {
+    width: 254px;
+    padding: 27px 15px;
+    background: #ffffff;
+    border-right: 1px solid #e7ede9;
+    box-shadow: 3px 0 24px rgba(39, 64, 50, 0.018);
+}
+
+.brand {
+    gap: 12px;
+    padding: 6px 10px 35px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #269966, #146846);
+    box-shadow: 0 6px 15px rgba(30, 126, 80, 0.16);
+}
+
+.brand-text h2 {
+    color: #213b31;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.65px;
+}
+
+.brand-text span {
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: 1.55px;
+}
+
+.sidebar-section-label {
+    color: #98a7a0;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.65px;
+}
+
+.sidebar-nav {
+    gap: 6px;
+}
+
+.nav-item {
+    min-height: 47px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    color: #74847d;
+    font-size: 13px;
+    font-weight: 550;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.nav-icon {
+    color: inherit;
+    font-size: 19px;
+}
+
+.nav-item:hover {
+    background: #f2f7f4;
+    color: #237e59;
+    transform: translateX(2px);
+}
+
+.nav-item.active {
+    background: #e9f5ed;
+    color: #176847;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #2b9665;
+}
+
+.sidebar-footer {
+    border-top: 1px solid #e8eee9;
+    padding-top: 20px;
+}
+
+.sidebar-footer p {
+    font-weight: 650;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+
+.main-content {
+    max-width: 1750px;
+    padding: 35px 39px 55px;
+}
+
+.topbar {
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.eyebrow {
+    color: #3d9674;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.topbar h1 {
+    margin: 6px 0 8px;
+    color: #243b32;
+    font-size: clamp(27px, 2.5vw, 35px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    line-height: 1.25;
+}
+
+.page-description {
+    color: #819089;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mode-badge {
+    padding: 9px 15px;
+    border: 1px solid #cae6d7;
+    border-radius: 999px;
+    background: #edf8f1;
+    color: #23794f;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+}
+
+/* ---------- SECTION HEADINGS ---------- */
+
+.dashboard-section {
+    margin-bottom: 36px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #273b33;
+    font-size: 19px;
+    font-weight: 730;
+    letter-spacing: -0.55px;
+}
+
+.section-heading p {
+    color: #87958d;
+    font-size: 12px;
+}
+
+/* ---------- BEAUTIFUL KPI CARDS ---------- */
+
+.stats-grid {
+    gap: 18px;
+}
+
+.stat-card {
+    min-height: 164px;
+    padding: 24px;
+    border: 1px solid #e8eee9;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 7px 26px rgba(39, 67, 50, 0.035);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #cedfd2;
+    box-shadow: 0 14px 35px rgba(34, 70, 47, 0.075);
+}
+
+/* Soft color accents instead of thick borders */
+
+.stat-card:nth-child(1) {
+    border-top: 3px solid #299565;
+    background: linear-gradient(
+        145deg, #ffffff 65%, #f3faf5 100%
+    );
+}
+
+.stat-card:nth-child(2) {
+    border-top: 3px solid #729dd1;
+    background: linear-gradient(
+        145deg, #ffffff 65%, #f1f7ff 100%
+    );
+}
+
+.stat-card:nth-child(3) {
+    border-top: 3px solid #dfa961;
+    background: linear-gradient(
+        145deg, #ffffff 65%, #fff9ef 100%
+    );
+}
+
+.stat-card:nth-child(4) {
+    border-top: 3px solid #9b9fbb;
+    background: linear-gradient(
+        145deg, #ffffff 65%, #f7f6fb 100%
+    );
+}
+
+.stat-label {
+    color: #819089;
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.stat-card strong {
+    margin: 13px 0 8px;
+    color: #233b31;
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -1.25px;
+}
+
+.stat-note {
+    color: #89978f;
+    font-size: 11px;
+}
+
+/* ---------- PREMIUM PANELS ---------- */
+
+.panel,
+.insight-panel,
+.report-panel {
+    border: 1px solid #e8eee9;
+    border-radius: 19px;
+    background: #ffffff;
+    box-shadow: 0 7px 28px rgba(39, 67, 50, 0.035);
+}
+
+.panel {
+    padding: 25px;
+}
+
+.panel-heading h3,
+.report-panel h3,
+.insight-panel h3 {
+    color: #293b34;
+    font-size: 16px;
+    font-weight: 720;
+    letter-spacing: -0.35px;
+}
+
+.small-label {
+    color: #819089;
+}
+
+.insights-grid {
+    gap: 19px;
+}
+
+/* ---------- CHARTS ---------- */
+
+.chart-container {
+    min-height: 210px;
+}
+
+.donut {
+    box-shadow: 0 5px 20px rgba(36, 82, 61, 0.04);
+}
+
+.donut::before {
+    background: #ffffff;
+}
+
+.donut-center strong {
+    color: #273b33;
+    font-size: 29px;
+    font-weight: 750;
+}
+
+.donut-center span {
+    color: #83918a;
+}
+
+.legend-row {
+    color: #62766a;
+}
+
+.legend-row strong {
+    color: #293f33;
+}
+
+/* ---------- DEVICE DETAILS ---------- */
+
+.detail-grid {
+    gap: 14px;
+}
+
+.detail-item {
+    border-color: #e8eee9;
+    border-radius: 12px;
+    background: #fafcfb;
+}
+
+.detail-item span {
+    color: #89968e;
+}
+
+.detail-item strong {
+    color: #2e4338;
+}
+
+/* ---------- PREMIUM DATA TABLES ---------- */
+
+.table-wrapper {
+    border-radius: 13px;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    background: #f6f9f7;
+    color: #73867a;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.25px;
+}
+
+td {
+    color: #42564a;
+    border-bottom-color: #edf1ed;
+    font-size: 12px;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f8fbf9;
+}
+
+/* ---------- STATUS BADGES ---------- */
+
+.status {
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+.status.collected,
+.status.passed {
+    background: #e9f7ef;
+    color: #218154;
+}
+
+.status.restricted,
+.status.attention {
+    background: #fff5e6;
+    color: #a77429;
+}
+
+.status.failed {
+    background: #fff0f1;
+    color: #bc4c59;
+}
+
+.status.unknown {
+    background: #edf2f7;
+    color: #718397;
+}
+
+/* ---------- NOTICES ---------- */
+
+.notice {
+    border: 1px solid #f2e3c5;
+    border-left: 4px solid #d8a357;
+    border-radius: 13px;
+    background: #fffbf2;
+    box-shadow: none;
+}
+
+.notice strong {
+    color: #9c762d;
+}
+
+/* ---------- FORMS AND BUTTONS ---------- */
+
+.dashboard-input,
+.dashboard-select {
+    border-color: #e0e9e2;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #2f493a;
+}
+
+.dashboard-input:focus,
+.dashboard-select:focus {
+    border-color: #71b88e;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(70, 148, 101, 0.11);
+}
+
+.dashboard-button {
+    border-radius: 11px;
+    background: #26865e;
+    color: #ffffff;
+    font-weight: 650;
+    box-shadow: 0 4px 12px rgba(37, 134, 94, 0.12);
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-button:hover:not(:disabled) {
+    background: #176d4a;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 17px rgba(37, 134, 94, 0.17);
+}
+
+/* ---------- RECOMMENDATIONS ---------- */
+
+.recommendation {
+    border-color: #e8eee9;
+}
+
+.recommendation-icon {
+    border-radius: 13px;
+    background: #edf5ef;
+    color: #2c8961;
+}
+
+.recommendation h4 {
+    color: #2e4337;
+}
+
+.recommendation p {
+    color: #809087;
+}
+
+/* ---------- WINDOWS UPDATE CARDS ---------- */
+
+.windows-panel {
+    margin-top: 22px;
+}
+
+.windows-indicators {
+    border-top-color: #ebf0ed;
+}
+
+.windows-indicator-chip {
+    border-radius: 999px;
+    background: #fff4e5;
+    color: #a5772c;
+}
+
+.windows-error-item {
+    border-radius: 11px;
+    background: #fff0f1;
+    color: #b94d5a;
+}
+
+/* ---------- FOOTER ---------- */
+
+.main-footer {
+    color: #91a097;
+    font-size: 11px;
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- RESPONSIVE FINISHING ---------- */
+
+@media (max-width: 1200px) {
+    .main-content {
+        padding: 28px 25px 40px;
+    }
+}
+
+@media (max-width: 760px) {
+    .main-content {
+        padding: 22px 16px 35px;
+    }
+
+    .topbar {
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        padding: 19px;
+        min-height: 145px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card strong {
+        font-size: 29px;
+    }
+}
+
+/* ---------- CLEAN PRINT OUTPUT ---------- */
+
+@media print {
+    body {
+        background: #ffffff;
+        color: #243631;
+    }
+
+    .sidebar,
+    .topbar-actions,
+    .dashboard-input,
+    .dashboard-select,
+    .report-actions {
+        display: none !important;
+    }
+
+    .stat-card,
+    .panel,
+    .recommendation {
+        box-shadow: none !important;
+        transform: none !important;
+    }
+}
+
+/* ==========================================================
+   END OF PREMIUM UI - PHASE 1
+   ========================================================== */
