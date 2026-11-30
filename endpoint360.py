@@ -28,7 +28,7 @@ from pathlib import Path
 # APPLICATION SETTINGS
 # --------------------------------------------------
 
-VERSION = "0.5.2"
+VERSION = "0.6.0"
 
 BASE_DIR = Path(__file__).resolve().parent
 
