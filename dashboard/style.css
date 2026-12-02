@@ -2286,3 +2286,201 @@ td details pre {
         position: static !important;
     }
 }
+/* ==========================================
+   Endpoint360 v0.7.0
+   Layout and responsive corrections
+   ========================================== */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+}
+
+/* Compact sidebar */
+
+.app-layout .sidebar {
+    width: 94px;
+    flex: 0 0 94px;
+    min-width: 94px;
+    max-width: 94px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-nav .nav-item {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 3px;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Main workspace */
+
+.app-layout .main-content {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px 20px 24px;
+}
+
+/* Prevent header from covering assessment content */
+
+.main-content > .topbar {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 18px;
+    flex-wrap: wrap;
+}
+
+/* Responsive dashboard sections */
+
+.dashboard-section {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dashboard-section[hidden] {
+    display: none !important;
+}
+
+/* Prevent cards from expanding the viewport */
+
+.stats-grid,
+.insights-grid,
+.extra-grid,
+.workspace-grid {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-card,
+.panel,
+.insight-panel,
+.workspace-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Compact analytics */
+
+.main-content .insight-panel {
+    min-height: 175px;
+}
+
+.chart-container {
+    width: 100%;
+    min-width: 0;
+    min-height: 135px;
+}
+
+.chart-layout {
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.donut {
+    flex-shrink: 0;
+}
+
+.chart-legend {
+    min-width: 0;
+}
+
+.severity-chart-layout {
+    max-width: 100%;
+}
+
+/* Keep wide tables inside their own containers */
+
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Small screen layout */
+
+@media (max-width: 760px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .app-layout .sidebar {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        flex: 0 0 auto;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar-nav {
+        overflow-x: auto;
+    }
+
+    .app-layout .main-content {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .insights-grid,
+    #overview .insights-grid,
+    .extra-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
