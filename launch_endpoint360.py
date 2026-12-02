@@ -19,6 +19,8 @@ No Windows security settings or applications are modified.
 """
 
 import json
+import logging
+from logging.handlers import RotatingFileHandler
 import os
 import platform
 import shutil
@@ -869,10 +871,69 @@ def display_application_status(assessment, compliance):
 # MAIN APPLICATION
 # --------------------------------------------------
 
+
+def configure_logging():
+
+    logger = logging.getLogger("endpoint360")
+
+    logger.setLevel(logging.INFO)
+
+    if not logger.handlers:
+
+        try:
+
+            folder = (
+                Path(
+                    os.environ.get("LOCALAPPDATA")
+                    or Path.home()
+                )
+                / "Nanobricks"
+                / "Endpoint360"
+                / "logs"
+            )
+
+            folder.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            handler = RotatingFileHandler(
+                folder / "application.log",
+                maxBytes=1024 * 1024,
+                backupCount=3,
+                encoding="utf-8"
+            )
+
+            handler.setFormatter(
+                logging.Formatter(
+                    "%(asctime)s %(levelname)s %(message)s"
+                )
+            )
+
+            logger.addHandler(handler)
+
+        except OSError:
+
+            print(
+                "Warning: application log could not be opened."
+            )
+
+            logger.addHandler(
+                logging.NullHandler()
+            )
+
+    return logger
+
+
 def main():
 
+    logger = configure_logging()
+
+    logger.info("Endpoint360 v0.7.0 started")
+
+
     print("=" * 55)
-    print(" NANOBRICKS ENDPOINT360 FREE")
+    print(" NANOBRICKS ENDPOINT360 FREE v0.7.0")
     print("=" * 55)
 
     print("Endpoint Security and Compliance Assessment")
@@ -900,7 +961,17 @@ def main():
     try:
 
         # Stage 1: Execute and verify the assessment.
+
         assessment_path, assessment_report = run_assessment()
+
+        for name, module in assessment_report["Modules"].items():
+
+            logger.info(
+                "Module %s: %s",
+                name,
+                module.get("Status")
+            )
+
 
         # Stage 2: Evaluate and verify compliance.
         compliance_path, compliance_report = run_compliance(
@@ -908,7 +979,11 @@ def main():
             assessment_report,
         )
 
+
+        logger.info("Compliance evaluation completed")
+
         # Preserve reports before opening the dashboard.
+
         if IS_PACKAGED:
 
             save_reports()
@@ -919,7 +994,11 @@ def main():
             compliance_report,
         )
 
+
+        logger.info("Dashboard started")
+
         # Display the overall application result.
+
         display_application_status(
             assessment_report,
             compliance_report,
@@ -956,7 +1035,11 @@ def main():
 
     except KeyboardInterrupt:
 
-        print("\nEndpoint360 stopped by user.")
+
+        logger.info("Stopped by user")
+
+        print("\\nEndpoint360 stopped by user.")
+
 
         return 0
 
@@ -964,7 +1047,14 @@ def main():
 
         print(f"\nERROR: {error}")
 
+
+        logger.error(
+            "Application failure: %s",
+            type(error).__name__
+        )
+
         # Preserve available reports even when a packaged
+
         # assessment or compliance evaluation fails.
         if IS_PACKAGED:
 
@@ -980,9 +1070,13 @@ def main():
 
         return 1
 
+
     finally:
 
         stop_dashboard(server)
+
+        logger.info("Application stopped")
+
 
 
 # --------------------------------------------------

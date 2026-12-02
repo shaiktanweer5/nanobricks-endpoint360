@@ -2053,3 +2053,236 @@ td details pre {
    END OF NANOBRICKS ENDPOINT360
    ENTERPRISE DESIGN SYSTEM
    ================================================== */
+
+
+/* Endpoint360 v0.7.0 enterprise refinement */
+
+.app-layout .sidebar {
+    width: 94px;
+    padding: 12px 7px;
+}
+
+.sidebar .brand {
+    justify-content: center;
+    padding: 0 0 13px;
+}
+
+.sidebar .brand-text,
+.sidebar .sidebar-section-label,
+.sidebar .sidebar-footer span {
+    display: none;
+}
+
+.sidebar .sidebar-footer {
+    padding: 9px 0;
+    text-align: center;
+}
+
+.sidebar .sidebar-footer p {
+    font-size: 9px;
+}
+
+.sidebar-nav .nav-item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 49px;
+    padding: 6px 2px;
+    font-size: 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-nav .nav-icon {
+    width: 22px;
+}
+
+.app-layout .main-content {
+    padding: 14px 20px 22px;
+}
+
+.main-content .topbar {
+    background: #193b39;
+    color: white;
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.topbar .premium-header-left {
+    gap: 3px;
+}
+
+.topbar .premium-breadcrumb,
+.topbar .premium-breadcrumb strong,
+.topbar .eyebrow,
+.header-device {
+    color: #c3ded5;
+    font-size: 10px;
+}
+
+.topbar .premium-header-title h1 {
+    color: white;
+    font-size: 19px;
+}
+
+.topbar .premium-header-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+}
+
+.main-content .stats-grid {
+    gap: 10px;
+}
+
+.stats-grid .stat-card {
+    min-height: 95px;
+    padding: 12px 14px;
+}
+
+.stats-grid .stat-card strong {
+    font-size: 25px;
+    margin: 6px 0;
+}
+
+.main-content .panel {
+    padding: 14px;
+}
+
+.main-content .insights-grid {
+    gap: 10px;
+}
+
+.main-content .insight-panel {
+    min-height: 180px;
+}
+
+.chart-container {
+    min-height: 145px;
+}
+
+.chart-layout {
+    gap: 14px;
+    padding: 5px 0;
+}
+
+.donut {
+    width: 114px;
+    height: 114px;
+}
+
+.donut::before {
+    inset: 18px;
+}
+
+.donut-center strong {
+    font-size: 21px;
+}
+
+.chart-legend {
+    gap: 6px;
+}
+
+.severity-chart-layout svg {
+    max-height: 155px !important;
+}
+
+.compliance-progress-track {
+    width: 100%;
+    height: 6px;
+    margin: 8px 0;
+    overflow: hidden;
+    background: #edf0f6;
+    border-radius: 20px;
+}
+
+.compliance-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.compliance-score-fill {
+    background: #8062d5;
+}
+
+.compliance-coverage-fill {
+    background: #438dcc;
+}
+
+.extra-metrics {
+    margin-bottom: 14px;
+}
+
+.extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.extra-panel:has(.table-wrapper),
+.extra-panel:has(pre) {
+    grid-column: 1 / -1;
+}
+
+.extra-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.extra-search {
+    margin-bottom: 10px;
+}
+
+.policy-evidence {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    background: #f3f5f9;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.report-actions {
+    flex-wrap: wrap;
+}
+
+@media (min-width: 1250px) {
+    #overview .insights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-layout {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 760px) {
+    .app-layout .sidebar {
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar-nav .nav-item {
+        min-width: 65px;
+    }
+
+    .extra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .app-layout .main-content {
+        padding: 12px;
+    }
+}
+
+@media print {
+    .app-layout .sidebar {
+        display: none !important;
+    }
+
+    .main-content .topbar {
+        position: static !important;
+    }
+}

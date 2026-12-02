@@ -1,7 +1,7 @@
 
 /*
  * Nanobricks Endpoint360
- * Compliance Dashboard v0.3.0
+ * Compliance Dashboard v0.4.0
  *
  * Enterprise Analytics Edition
  *
@@ -1507,7 +1507,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 21. UNAVAILABLE REPORT HANDLING
     // ==========================================
 
+
     function renderUnavailable() {
+
+        const exportButton = $("download-compliance");
+
+        if (exportButton) {
+            exportButton.disabled = true;
+            exportButton.onclick = null;
+        }
+
 
         const fields = [
             "compliance-score",
@@ -1594,7 +1603,53 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function render(report) {
 
+
         validateReport(report);
+
+        const exportButton = $("download-compliance");
+
+        if (exportButton) {
+
+            exportButton.disabled = false;
+
+            exportButton.onclick = () => {
+
+                const content = JSON.stringify(
+                    report,
+                    null,
+                    2
+                );
+
+                const blob = new Blob(
+                    [content],
+                    {type: "application/json"}
+                );
+
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+
+                const computer = String(
+                    report.ComputerName || "Endpoint"
+                ).replace(/[^a-zA-Z0-9_-]/g, "_");
+
+                link.href = url;
+
+                link.download =
+                    `${computer}-Endpoint360-Compliance.json`;
+
+                document.body.append(link);
+
+                link.click();
+                link.remove();
+
+                setTimeout(
+                    () => URL.revokeObjectURL(url),
+                    1000
+                );
+            };
+        }
+
 
         renderSummary(report);
 

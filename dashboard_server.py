@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 ROOT = Path(__file__).resolve().parent
 DASHBOARD = ROOT / "dashboard"
@@ -40,7 +40,65 @@ CONTENT_TYPES = {
 
 class DashboardHandler(BaseHTTPRequestHandler):
 
+
+    def end_headers(self):
+
+        self.send_header(
+            "X-Content-Type-Options",
+            "nosniff"
+        )
+
+        self.send_header(
+            "X-Frame-Options",
+            "DENY"
+        )
+
+        self.send_header(
+            "Referrer-Policy",
+            "no-referrer"
+        )
+
+        self.send_header(
+            "Cross-Origin-Resource-Policy",
+            "same-origin"
+        )
+
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; "
+            "script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; "
+            "object-src 'none'; "
+            "frame-ancestors 'none'; "
+            "base-uri 'none'"
+        )
+
+        super().end_headers()
+
+
     def do_GET(self):
+
+        allowed_hosts = {
+            f"{HOST}:{PORT}",
+            f"localhost:{PORT}"
+        }
+
+        if self.headers.get("Host") not in allowed_hosts:
+
+            self.send_error(403, "Invalid host")
+
+            return
+
+        if self.headers.get("Sec-Fetch-Site") == "cross-site":
+
+            self.send_error(
+                403,
+                "Cross-site request denied"
+            )
+
+            return
+
         path = urlsplit(self.path).path
 
         # Existing Endpoint360 combined assessment API
@@ -178,9 +236,58 @@ class DashboardHandler(BaseHTTPRequestHandler):
             )
             return
 
+
+        try:
+
+            combined = max(
+                REPORTS.glob("*-Endpoint360-*.json"),
+                key=lambda path: path.stat().st_mtime
+            )
+
+            assessment = json.loads(
+                combined.read_text(encoding="utf-8-sig")
+            )
+
+            source = str(
+                report.get("SourceReport", "")
+            ).replace("\\", "/").rsplit("/", 1)[-1]
+
+            if (
+                source != combined.name or
+                report.get("ComputerName") !=
+                    assessment.get("ComputerName")
+            ):
+
+                self.send_json(
+                    {
+                        "error":
+                            "Compliance report does not match "
+                            "the latest assessment. "
+                            "Run compliance again."
+                    },
+                    409
+                )
+
+                return
+
+        except (
+            OSError,
+            ValueError,
+            TypeError,
+            AttributeError
+        ):
+
+            self.send_json(
+                {"error": "Assessment source unavailable"},
+                409
+            )
+
+            return
+
         self.send_json(report)
 
     def send_json(self, data, status=200):
+
         """
         Return a JSON response without caching.
         """

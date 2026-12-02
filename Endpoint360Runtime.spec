@@ -82,6 +82,7 @@ HIDDEN_IMPORTS = [
     "json",
     "subprocess",
     "runpy",
+    "logging.handlers",
 ]
 
 a = Analysis(

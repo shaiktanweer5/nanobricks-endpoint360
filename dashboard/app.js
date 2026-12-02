@@ -1,7 +1,7 @@
-﻿
+
 /*
  * Nanobricks Endpoint360
- * Interactive Dashboard JavaScript v0.4.0
+ * Interactive Dashboard JavaScript v0.5.0
  *
  * Enterprise Workspace Edition
  *
@@ -44,7 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const WORKSPACES = {
         overview: "Overview",
-        device: "Device Inventory",
+        
+device: "Device Inventory",
+        health: "Device Health",
+        network: "Network Security",
+        identity: "Identity & Advanced Security",
+
         security: "Security & Compliance",
         "windows-updates": "Windows Updates",
         software: "Software Inventory",
@@ -553,7 +558,27 @@ document.addEventListener("DOMContentLoaded", () => {
     // OFFLINE SVG NAVIGATION ICONS
     // ==========================================
 
-    const NAV_ICONS = {
+    
+const NAV_ICONS = {
+
+        health: `
+            <path d="M2 12h5l3-8 4 16 3-8h5"/>
+        `,
+
+        network: `
+            <rect x="9" y="2" width="6" height="6" rx="1"/>
+            <rect x="2" y="16" width="6" height="6" rx="1"/>
+            <rect x="16" y="16" width="6" height="6" rx="1"/>
+            <path d="M12 8v4M5 16v-4h14v4"/>
+        `,
+
+        identity: `
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M2 21v-3a7 7 0 0 1 14 0v3
+                     M17 4a4 4 0 0 1 0 8
+                     M19 15a5 5 0 0 1 3 5"/>
+        `,
+
 
         overview: `
             <rect x="3" y="3" width="7" height="7" rx="1"/>
@@ -1112,6 +1137,884 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     // OVERVIEW WORKSPACE
     // ==========================================
+
+
+
+    // ==========================================
+    // ADDITIONAL ASSESSMENT WORKSPACES
+    // ==========================================
+
+    function evidenceText(value) {
+
+        if (
+            value === null ||
+            value === undefined ||
+            value === ""
+        ) {
+            return "Not available";
+        }
+
+        if (Array.isArray(value)) {
+            return value.length
+                ? value.map(evidenceText).join(", ")
+                : "None reported";
+        }
+
+        if (typeof value === "object") {
+            return JSON.stringify(value);
+        }
+
+        return display(value);
+    }
+
+
+    function extraMetric(
+        target,
+        label,
+        value,
+        note,
+        color,
+        percent = null
+    ) {
+
+        const card = makeElement(
+            "article",
+            "stat-card"
+        );
+
+        card.style.setProperty(
+            "--card-accent",
+            color
+        );
+
+        card.append(
+            makeElement("span", "stat-label", label),
+            makeElement("strong", "", value)
+        );
+
+        if (
+            Number.isFinite(percent) &&
+            percent >= 0 &&
+            percent <= 100
+        ) {
+
+            const track = makeElement(
+                "div",
+                "compliance-progress-track"
+            );
+
+            const fill = makeElement(
+                "div",
+                "compliance-progress-fill"
+            );
+
+            fill.style.width = `${percent}%`;
+            fill.style.background = color;
+
+            track.append(fill);
+            card.append(track);
+        }
+
+        card.append(
+            makeElement("span", "stat-note", note)
+        );
+
+        target.append(card);
+    }
+
+
+    function extraPanel(target, title, check) {
+
+        const panel = makeElement(
+            "article",
+            "panel extra-panel"
+        );
+
+        const heading = makeElement(
+            "div",
+            "panel-heading"
+        );
+
+        const status = getStatus({value: check});
+
+        heading.append(
+            makeElement("h3", "", title),
+            makeElement(
+                "span",
+                `status ${status.type}`,
+                status.label
+            )
+        );
+
+        panel.append(heading);
+        target.append(panel);
+
+        if (status.category !== "collected") {
+
+            panel.append(
+                makeElement(
+                    "p",
+                    "small-label",
+                    evidenceText(
+                        check.Error ||
+                        check.Reason ||
+                        "Evidence unavailable"
+                    )
+                )
+            );
+
+            return null;
+        }
+
+        return panel;
+    }
+
+
+    function extraFields(panel, fields) {
+
+        const grid = makeElement(
+            "div",
+            "detail-grid extra-fields"
+        );
+
+        for (const [label, value] of fields) {
+
+            const item = makeElement(
+                "div",
+                "detail-item"
+            );
+
+            item.append(
+                makeElement("span", "", label),
+                makeElement(
+                    "strong",
+                    "",
+                    evidenceText(value)
+                )
+            );
+
+            grid.append(item);
+        }
+
+        panel.append(grid);
+    }
+
+
+    function extraTable(panel, rows, columns) {
+
+        const wrapper = makeElement(
+            "div",
+            "table-wrapper"
+        );
+
+        const table = document.createElement("table");
+        const head = document.createElement("thead");
+        const header = document.createElement("tr");
+
+        for (const [label] of columns) {
+
+            const th = makeElement("th", "", label);
+
+            th.scope = "col";
+
+            header.append(th);
+        }
+
+        head.append(header);
+        table.append(head);
+
+        const body = document.createElement("tbody");
+
+        table.append(body);
+
+        const records = array(rows).filter(
+            item =>
+                item &&
+                typeof item === "object" &&
+                !Array.isArray(item)
+        );
+
+        function render(query = "") {
+
+            body.replaceChildren();
+
+            const filtered = records.filter(
+                item => columns.some(
+                    ([, key]) =>
+                        evidenceText(item[key])
+                            .toLowerCase()
+                            .includes(query)
+                )
+            );
+
+            for (const item of filtered) {
+
+                const row = document.createElement("tr");
+
+                for (const [, key] of columns) {
+
+                    row.append(
+                        makeElement(
+                            "td",
+                            "",
+                            evidenceText(item[key])
+                        )
+                    );
+                }
+
+                body.append(row);
+            }
+
+            if (!filtered.length) {
+
+                const row = document.createElement("tr");
+
+                const cell = makeElement(
+                    "td",
+                    "empty-row",
+                    query
+                        ? "No matching records"
+                        : Array.isArray(rows)
+                            ? "No records returned"
+                            : "Records unavailable"
+                );
+
+                cell.colSpan = columns.length;
+
+                row.append(cell);
+                body.append(row);
+            }
+        }
+
+        if (records.length > 5) {
+
+            const input = makeElement(
+                "input",
+                "dashboard-input extra-search"
+            );
+
+            input.type = "search";
+            input.placeholder = "Search records...";
+
+            input.setAttribute(
+                "aria-label",
+                "Search table records"
+            );
+
+            input.addEventListener(
+                "input",
+                () => render(
+                    input.value.trim().toLowerCase()
+                )
+            );
+
+            panel.append(input);
+        }
+
+        render();
+
+        wrapper.append(table);
+        panel.append(wrapper);
+    }
+
+
+    function renderExtraWorkspaces(report) {
+
+        const specs = [
+            ["health", "Device Health", "Health"],
+            ["network", "Network Security", "Network"],
+            ["identity", "Advanced Security", "Security"]
+        ];
+
+        for (const [id, moduleName, key] of specs) {
+
+            const metrics = $(`${id}-metrics`);
+            const details = $(`${id}-details`);
+
+            if (!metrics || !details) continue;
+
+            metrics.replaceChildren();
+            details.replaceChildren();
+
+            const module = getModule(
+                report || {},
+                moduleName
+            );
+
+            if (!isCompleted(module)) {
+
+                setBadge(
+                    `${id}-status`,
+                    "Assessment unavailable",
+                    "unknown"
+                );
+
+                details.append(
+                    makeElement(
+                        "p",
+                        "notice",
+                        "Module evidence unavailable. Run a new assessment."
+                    )
+                );
+
+                continue;
+            }
+
+            const checks = object(
+                object(module.Data)[key]
+            );
+
+            const data = name => {
+
+                const check = object(checks[name]);
+
+                return getStatus({value: check})
+                    .category === "collected"
+
+                    ? object(check.Data)
+                    : {};
+            };
+
+            const count = (name, field) => {
+
+                const values = data(name)[field];
+
+                return Array.isArray(values)
+                    ? values.length
+                    : null;
+            };
+
+            const pct = value =>
+                Number.isFinite(value) &&
+                value >= 0 &&
+                value <= 100
+
+                    ? `${value.toFixed(1)}%`
+                    : "Not assessed";
+
+            const number = value =>
+                Number.isFinite(value) && value >= 0
+                    ? value
+                    : "Not assessed";
+
+            const collected = Object.values(checks)
+                .filter(
+                    check =>
+                        getStatus({value: check})
+                            .category === "collected"
+                ).length;
+
+            const total = Object.keys(checks).length;
+
+            setBadge(
+                `${id}-status`,
+                total
+                    ? `${collected}/${total} checks collected`
+                    : "Evidence unavailable",
+                total && collected === total
+                    ? "collected"
+                    : "attention"
+            );
+
+            const metric = (
+                label,
+                value,
+                note,
+                color,
+                progress = null
+            ) => extraMetric(
+                metrics,
+                label,
+                value,
+                note,
+                color,
+                progress
+            );
+
+            const panel = (name, title, render) => {
+
+                const target = extraPanel(
+                    details,
+                    title,
+                    object(checks[name])
+                );
+
+                if (target) {
+                    render(target, data(name));
+                }
+            };
+
+
+            // ==================================
+            // DEVICE HEALTH
+            // ==================================
+
+            if (id === "health") {
+
+                const cpuValues = array(
+                    data("CPU").LoadPercentage
+                ).filter(
+                    value =>
+                        Number.isFinite(value) &&
+                        value >= 0 &&
+                        value <= 100
+                );
+
+                const cpu = cpuValues.length
+                    ? cpuValues.reduce(
+                        (a, b) => a + b,
+                        0
+                    ) / cpuValues.length
+                    : null;
+
+                const memory =
+                    data("Memory").UsedPercentage;
+
+                const batteries = array(
+                    data("Battery").Batteries
+                );
+
+                const charge = batteries.length === 1
+                    ? batteries[0].EstimatedChargeRemaining
+                    : null;
+
+                const uptime =
+                    data("SystemUptime").UptimeHours;
+
+                metric(
+                    "CPU utilization",
+                    pct(cpu),
+                    "Processor load at assessment",
+                    COLORS.purple,
+                    cpu
+                );
+
+                metric(
+                    "Memory utilization",
+                    pct(memory),
+                    "Physical memory used",
+                    COLORS.blue,
+                    memory
+                );
+
+                metric(
+                    "Battery charge",
+                    pct(charge),
+                    batteries.length > 1
+                        ? "Multiple batteries: see details"
+                        : "Windows battery telemetry",
+                    COLORS.success,
+                    charge
+                );
+
+                metric(
+                    "System uptime",
+                    Number.isFinite(uptime) && uptime >= 0
+                        ? `${(uptime / 24).toFixed(1)} days`
+                        : "Not assessed",
+                    "Since last boot",
+                    COLORS.warning
+                );
+
+                panel(
+                    "CPU",
+                    "Processor",
+                    (p, x) => extraFields(p, [
+                        ["Processor", x.Processor],
+                        ["Logical processors", x.LogicalProcessors],
+                        ["Load samples (%)", x.LoadPercentage]
+                    ])
+                );
+
+                panel(
+                    "Memory",
+                    "Memory",
+                    (p, x) => extraFields(p, [
+                        ["Total GB", x.TotalGB],
+                        ["Used GB", x.UsedGB],
+                        ["Available GB", x.AvailableGB],
+                        ["Used (%)", x.UsedPercentage]
+                    ])
+                );
+
+                panel(
+                    "Storage",
+                    "Storage capacity",
+                    (p, x) => extraTable(p, x.Drives, [
+                        ["Drive", "Drive"],
+                        ["Total GB", "TotalGB"],
+                        ["Used GB", "UsedGB"],
+                        ["Free GB", "FreeGB"],
+                        ["Free %", "FreePercentage"],
+                        ["Low space flag", "LowSpace"]
+                    ])
+                );
+
+                panel(
+                    "PhysicalDisks",
+                    "Physical disk health",
+                    (p, x) => {
+
+                        extraTable(p, x.Disks, [
+                            ["Disk", "FriendlyName"],
+                            ["Type", "MediaType"],
+                            ["Size GB", "SizeGB"],
+                            ["Health", "HealthStatus"],
+                            ["Operational status", "OperationalStatus"]
+                        ]);
+
+                        p.append(
+                            makeElement(
+                                "p",
+                                "small-label",
+                                "Windows-reported health; not full SMART diagnostics."
+                            )
+                        );
+                    }
+                );
+
+                panel(
+                    "Battery",
+                    "Battery details",
+                    (p, x) => {
+
+                        extraTable(p, x.Batteries, [
+                            ["Battery", "Name"],
+                            ["Charge %", "EstimatedChargeRemaining"],
+                            ["Windows status code", "BatteryStatus"]
+                        ]);
+
+                        p.append(
+                            makeElement(
+                                "p",
+                                "small-label",
+                                "Charge telemetry does not establish battery wear."
+                            )
+                        );
+                    }
+                );
+
+                panel(
+                    "SystemUptime",
+                    "System uptime",
+                    (p, x) => extraFields(p, [
+                        ["Uptime hours", x.UptimeHours],
+                        ["Last boot", x.LastBootTime]
+                    ])
+                );
+
+                panel(
+                    "PendingRestart",
+                    "Restart indicators",
+                    (p, x) => extraFields(p, [
+                        ["Restart indicated", x.Required],
+                        ["Detected", x.Indicators],
+                        ["Checked", x.CheckedIndicators],
+                        ["Scope", x.Note]
+                    ])
+                );
+
+            }
+
+
+            // ==================================
+            // NETWORK SECURITY
+            // ==================================
+
+            else if (id === "network") {
+
+                metric(
+                    "Network adapters",
+                    number(count("NetworkAdapters", "Adapters")),
+                    "Reported interfaces",
+                    COLORS.blue
+                );
+
+                metric(
+                    "Listening TCP sockets",
+                    number(count("ListeningPorts", "Connections")),
+                    "Not proof of external exposure",
+                    COLORS.purple
+                );
+
+                const profiles =
+                    data("FirewallProfiles").Profiles;
+
+                const enabled =
+                    Array.isArray(profiles) &&
+                    profiles.length > 0 &&
+                    profiles.every(
+                        profile =>
+                            [0, 1, true, false]
+                                .includes(profile.Enabled)
+                    )
+
+                    ? profiles.filter(
+                        profile =>
+                            profile.Enabled === 1 ||
+                            profile.Enabled === true
+                    ).length
+
+                    : null;
+
+                metric(
+                    "Firewall profiles enabled",
+                    enabled === null
+                        ? "Not assessed"
+                        : `${enabled}/${profiles.length}`,
+                    "Reported firewall configuration",
+                    COLORS.success
+                );
+
+                const signing =
+                    data("SMBConfiguration")
+                        .RequireSecuritySignature;
+
+                metric(
+                    "SMB signing required",
+                    typeof signing === "boolean"
+                        ? display(signing)
+                        : "Not assessed",
+                    "Server signing setting",
+                    COLORS.warning
+                );
+
+                panel(
+                    "NetworkAdapters",
+                    "Network adapters",
+                    (p, x) => extraTable(p, x.Adapters, [
+                        ["Adapter", "Name"],
+                        ["Description", "Description"],
+                        ["Status", "Status"],
+                        ["Link speed", "LinkSpeed"],
+                        ["MAC address", "MacAddress"]
+                    ])
+                );
+
+                panel(
+                    "IPConfiguration",
+                    "IP configuration",
+                    (p, x) => extraTable(p, x.Interfaces, [
+                        ["Interface", "InterfaceAlias"],
+                        ["IPv4", "IPv4"],
+                        ["IPv6", "IPv6"],
+                        ["Gateway", "IPv4Gateway"],
+                        ["DNS servers", "DNSServers"]
+                    ])
+                );
+
+                panel(
+                    "NetworkProfiles",
+                    "Network profiles",
+                    (p, x) => extraTable(p, x.Profiles, [
+                        ["Name", "Name"],
+                        ["Interface", "InterfaceAlias"],
+                        ["Category", "NetworkCategory"],
+                        ["IPv4 connectivity", "IPv4Connectivity"],
+                        ["IPv6 connectivity", "IPv6Connectivity"]
+                    ])
+                );
+
+                panel(
+                    "FirewallProfiles",
+                    "Firewall profiles",
+                    (p, x) => extraTable(p, x.Profiles, [
+                        ["Profile", "Name"],
+                        ["Enabled (1/0)", "Enabled"],
+                        ["Inbound action", "DefaultInboundAction"],
+                        ["Outbound action", "DefaultOutboundAction"]
+                    ])
+                );
+
+                panel(
+                    "ListeningPorts",
+                    "Listening TCP sockets",
+                    (p, x) => {
+
+                        extraTable(p, x.Connections, [
+                            ["Local address", "LocalAddress"],
+                            ["TCP port", "LocalPort"],
+                            ["Process ID", "OwningProcess"]
+                        ]);
+
+                        p.append(
+                            makeElement(
+                                "p",
+                                "small-label",
+                                "Listening sockets alone do not establish external reachability or vulnerability."
+                            )
+                        );
+                    }
+                );
+
+                panel(
+                    "SMBConfiguration",
+                    "SMB configuration",
+                    (p, x) => extraFields(p, [
+                        ["SMB1 enabled", x.SMB1Enabled],
+                        ["SMB2 enabled", x.SMB2Enabled],
+                        ["Signing enabled", x.EnableSecuritySignature],
+                        ["Signing required", x.RequireSecuritySignature],
+                        ["Service status", x.ServiceStatus]
+                    ])
+                );
+
+                panel(
+                    "ProxyConfiguration",
+                    "Proxy settings",
+                    (p, x) => extraFields(p, [
+                        ["User proxy enabled", x.UserProxyEnabled],
+                        ["Proxy server", x.UserProxyServer],
+                        ["Auto config URL", x.AutoConfigURL],
+                        ["Scope", x.Note]
+                    ])
+                );
+
+            }
+
+
+            // ==================================
+            // IDENTITY AND ADVANCED SECURITY
+            // ==================================
+
+            else if (id === "identity") {
+
+                const users = data("LocalUsers").Users;
+
+                const active =
+                    Array.isArray(users) &&
+                    users.every(
+                        user => typeof user.Enabled === "boolean"
+                    )
+
+                    ? users.filter(user => user.Enabled).length
+                    : null;
+
+                metric(
+                    "Local accounts",
+                    number(count("LocalUsers", "Users")),
+                    "All reported accounts",
+                    COLORS.blue
+                );
+
+                metric(
+                    "Enabled accounts",
+                    number(active),
+                    "Enabled flag, not active sessions",
+                    COLORS.success
+                );
+
+                metric(
+                    "Administrator members",
+                    number(count("Administrators", "Members")),
+                    "Includes disabled or group principals",
+                    COLORS.purple
+                );
+
+                const remote =
+                    data("RemoteDesktop").ConnectionsAllowed;
+
+                metric(
+                    "Remote Desktop allowed",
+                    typeof remote === "boolean"
+                        ? display(remote)
+                        : "Not assessed",
+                    "Configured connection setting",
+                    COLORS.warning
+                );
+
+                panel(
+                    "LocalUsers",
+                    "Local users",
+                    (p, x) => extraTable(p, x.Users, [
+                        ["Account", "Name"],
+                        ["Enabled", "Enabled"],
+                        ["Password required flag", "PasswordRequired"],
+                        ["Last logon", "LastLogon"],
+                        ["Password last set", "PasswordLastSet"]
+                    ])
+                );
+
+                panel(
+                    "Administrators",
+                    "Local administrator membership",
+                    (p, x) => extraTable(p, x.Members, [
+                        ["Principal", "Name"],
+                        ["Type", "ObjectClass"],
+                        ["Source", "PrincipalSource"]
+                    ])
+                );
+
+                panel(
+                    "PasswordPolicy",
+                    "Password and lockout policy",
+                    (p, x) => {
+
+                        p.append(
+                            makeElement(
+                                "pre",
+                                "policy-evidence",
+                                evidenceText(x.RawOutput)
+                            )
+                        );
+
+                        p.append(
+                            makeElement(
+                                "p",
+                                "small-label",
+                                "Raw policy evidence. Refer to compliance results for evaluation."
+                            )
+                        );
+                    }
+                );
+
+                panel(
+                    "UAC",
+                    "User Account Control",
+                    (p, x) => extraFields(p, [
+                        ["EnableLUA (1/0)", x.EnableLUA],
+                        ["Secure desktop (1/0)", x.PromptOnSecureDesktop],
+                        ["Admin prompt behavior", x.ConsentPromptBehaviorAdmin],
+                        ["User prompt behavior", x.ConsentPromptBehaviorUser],
+                        ["Administrator token filter", x.FilterAdministratorToken]
+                    ])
+                );
+
+                panel(
+                    "RemoteDesktop",
+                    "Remote Desktop",
+                    (p, x) => extraFields(p, [
+                        ["Connections allowed", x.ConnectionsAllowed],
+                        ["NLA required", x.NLARequired]
+                    ])
+                );
+
+                panel(
+                    "RDPFirewall",
+                    "RDP firewall rules",
+                    (p, x) => {
+
+                        extraFields(p, [
+                            ["Rule count", x.Count]
+                        ]);
+
+                        p.append(
+                            makeElement(
+                                "pre",
+                                "policy-evidence",
+                                JSON.stringify(
+                                    x.Rules ?? null,
+                                    null,
+                                    2
+                                )
+                            )
+                        );
+                    }
+                );
+            }
+        }
+    }
+
 
     function renderOverview(report) {
 
@@ -3366,7 +4269,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // UNAVAILABLE ASSESSMENT HANDLING
     // ==========================================
 
+
     function renderUnavailable() {
+
+        renderExtraWorkspaces(null);
+
+        setText(
+            "header-device",
+            "Device not loaded"
+        );
+
 
         currentReport = null;
 
@@ -3693,7 +4605,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Render all workspaces.
 
+
             renderOverview(report);
+
+            renderExtraWorkspaces(report);
+
+            setText(
+                "header-device",
+                report.ComputerName + " - Saved assessment"
+            );
+
 
             renderDevice(report);
 

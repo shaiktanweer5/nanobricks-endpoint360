@@ -64,6 +64,25 @@
                 <span>Security</span>
             </a>
 
+
+            <a href="#health" class="nav-item"
+               title="Device Health">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Health</span>
+            </a>
+
+            <a href="#network" class="nav-item"
+               title="Network Security">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Network</span>
+            </a>
+
+            <a href="#identity" class="nav-item"
+               title="Identity and Advanced Security">
+                <span class="nav-icon" aria-hidden="true"></span>
+                <span>Identity</span>
+            </a>
+
             <a href="#windows-updates" class="nav-item"
                title="Windows Updates">
                 <span class="nav-icon" aria-hidden="true">&#8635;</span>
@@ -91,7 +110,7 @@
         </nav>
 
         <div class="sidebar-footer">
-            <p>Endpoint360 Free v0.6.0</p>
+            <p>Endpoint360 Free v0.7.0</p>
             <span>Powered by Nanobricks</span>
         </div>
 
@@ -128,7 +147,12 @@
                             NANOBRICKS ENDPOINT360
                         </span>
 
-                        <h1>Endpoint Workspace</h1>
+                        
+<h1>Endpoint Workspace</h1>
+<span id="header-device" class="header-device">
+    Device not loaded
+</span>
+
                     </div>
 
                 </div>
@@ -1547,7 +1571,16 @@
 
                 <div class="report-actions">
 
-                    <button id="download-json"
+                    
+<button id="download-compliance"
+        class="dashboard-button"
+        type="button"
+        disabled>
+    Download Compliance JSON
+</button>
+
+<button id="download-json"
+
                             class="dashboard-button"
                             type="button"
                             disabled>
@@ -1582,7 +1615,86 @@
              APPLICATION FOOTER
              ========================================== -->
 
-        <footer class="main-footer">
+        
+<section id="health"
+         class="dashboard-section"
+         hidden>
+
+    <div class="section-heading">
+        <div>
+            <h2>Device Health</h2>
+            <p>Saved hardware and performance snapshot.</p>
+        </div>
+
+        <span id="health-status"
+              class="status unknown">
+            Waiting for assessment
+        </span>
+    </div>
+
+    <div id="health-metrics"
+         class="stats-grid extra-metrics">
+    </div>
+
+    <div id="health-details"
+         class="extra-grid">
+    </div>
+
+</section>
+
+<section id="network"
+         class="dashboard-section"
+         hidden>
+
+    <div class="section-heading">
+        <div>
+            <h2>Network Security</h2>
+            <p>Local network configuration and listening sockets.</p>
+        </div>
+
+        <span id="network-status"
+              class="status unknown">
+            Waiting for assessment
+        </span>
+    </div>
+
+    <div id="network-metrics"
+         class="stats-grid extra-metrics">
+    </div>
+
+    <div id="network-details"
+         class="extra-grid">
+    </div>
+
+</section>
+
+<section id="identity"
+         class="dashboard-section"
+         hidden>
+
+    <div class="section-heading">
+        <div>
+            <h2>Identity &amp; Advanced Security</h2>
+            <p>Local accounts and access control configuration.</p>
+        </div>
+
+        <span id="identity-status"
+              class="status unknown">
+            Waiting for assessment
+        </span>
+    </div>
+
+    <div id="identity-metrics"
+         class="stats-grid extra-metrics">
+    </div>
+
+    <div id="identity-details"
+         class="extra-grid">
+    </div>
+
+</section>
+
+<footer class="main-footer">
 
             <span>
                 &copy; Nanobricks &mdash; Endpoint360
