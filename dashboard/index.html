@@ -4,851 +4,1134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Nanobricks Endpoint360 Free | Windows Assessment Dashboard</title>
+
     <meta name="description"
           content="Nanobricks Endpoint360 interactive Windows endpoint assessment dashboard">
+
     <link rel="stylesheet" href="style.css">
-<style id="endpoint360-premium-phase2">
-
-.premium-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 25px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid #e7ede9;
-}
-
-.premium-header-left {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.premium-breadcrumb {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    color: #99a69f;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: 1.3px;
-}
-
-.premium-breadcrumb strong {
-    color: #24845d;
-}
-
-.premium-header-title {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.premium-header-icon {
-    display: grid;
-    place-items: center;
-    width: 49px;
-    height: 49px;
-    flex-shrink: 0;
-    border-radius: 15px;
-    background: linear-gradient(135deg,#e7f5ec,#e8f1fc);
-    color: #24845d;
-    font-size: 27px;
-}
-
-.premium-header-title h1 {
-    margin: 3px 0 0;
-    font-size: clamp(25px,2.4vw,32px);
-    line-height: 1.2;
-    letter-spacing: -1px;
-    color: #243b33;
-}
-
-.premium-header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-}
-
-.premium-edition-badge {
-    padding: 10px 15px;
-    border-radius: 100px;
-    background: #edf3fb;
-    color: #557faf;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: .7px;
-}
-
-.premium-status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 7px;
-    border-radius: 50%;
-    background: #279666;
-}
-
-/* Cozy welcome card */
-
-.premium-welcome {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-    min-height: 255px;
-    margin-bottom: 32px;
-    padding: 36px 42px;
-    overflow: hidden;
-    border: 1px solid #deebe4;
-    border-radius: 22px;
-    background:
-        radial-gradient(
-            circle at 90% 20%,
-            rgba(123,169,213,.17),
-            transparent 35%
-        ),
-        linear-gradient(
-            115deg,
-            #ffffff,
-            #f1f9f4 60%,
-            #eef5fc
-        );
-    box-shadow: 0 12px 32px rgba(36,76,52,.045);
-}
-
-.premium-welcome-copy {
-    position: relative;
-    z-index: 2;
-    max-width: 560px;
-}
-
-.premium-welcome-label {
-    margin-bottom: 13px;
-    color: #27865f;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-}
-
-.premium-welcome h2 {
-    margin: 0 0 15px;
-    color: #263d34;
-    font-size: clamp(28px,3vw,40px);
-    line-height: 1.18;
-    font-weight: 750;
-    letter-spacing: -1.4px;
-}
-
-.premium-welcome h2 span {
-    display: block;
-    color: #278d65;
-}
-
-.premium-welcome p {
-    max-width: 470px;
-    margin: 0;
-    color: #75887e;
-    font-size: 13px;
-    line-height: 1.85;
-}
-
-.premium-welcome-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
-}
-
-.premium-action-primary,
-.premium-action-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 43px;
-    padding: 10px 18px;
-    border-radius: 11px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    transition: transform .2s,background .2s;
-}
-
-.premium-action-primary {
-    background: #26875f;
-    color: #ffffff;
-    box-shadow: 0 5px 14px rgba(38,135,95,.14);
-}
-
-.premium-action-primary:hover {
-    background: #186d4d;
-    color: #ffffff;
-    transform: translateY(-2px);
-}
-
-.premium-action-secondary {
-    border: 1px solid #dae9e0;
-    background: #ffffff;
-    color: #347758;
-}
-
-.premium-action-secondary:hover {
-    background: #f3faf5;
-    transform: translateY(-2px);
-}
-
-/* Decorative device illustration */
-
-.premium-welcome-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 265px;
-    min-height: 200px;
-}
-
-.premium-orbit {
-    position: absolute;
-    border: 1px solid rgba(40,141,99,.13);
-    border-radius: 50%;
-}
-
-.premium-orbit-one {
-    width: 275px;
-    height: 275px;
-}
-
-.premium-orbit-two {
-    width: 360px;
-    height: 360px;
-}
-
-.premium-device-card {
-    position: relative;
-    z-index: 1;
-    width: 235px;
-    padding: 25px;
-    border: 1px solid #dfede4;
-    border-radius: 19px;
-    background: rgba(255,255,255,.96);
-    box-shadow: 0 15px 35px rgba(36,80,52,.09);
-    transform: rotate(-4deg);
-}
-
-.premium-device-icon {
-    display: grid;
-    place-items: center;
-    width: 45px;
-    height: 45px;
-    margin-bottom: 17px;
-    border-radius: 14px;
-    background: #e8f6ed;
-    color: #259267;
-    font-size: 24px;
-}
-
-.premium-device-title {
-    color: #273e34;
-    font-size: 21px;
-    font-weight: 750;
-}
-
-.premium-device-subtitle {
-    margin-top: 5px;
-    color: #87978c;
-    font-size: 11px;
-}
-
-.premium-device-divider {
-    height: 1px;
-    margin: 17px 0;
-    background: #edf2ee;
-}
-
-.premium-device-state {
-    display: flex;
-    gap: 9px;
-    align-items: center;
-    color: #53856b;
-    font-size: 11px;
-}
-
-.premium-device-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2fa474;
-}
-
-@media (max-width: 980px) {
-    .premium-welcome-visual {
-        display: none;
-    }
-}
-
-@media (max-width: 700px) {
-    .premium-topbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .premium-welcome {
-        padding: 26px 22px;
-        min-height: auto;
-    }
-
-    .premium-welcome h2 {
-        font-size: 29px;
-    }
-
-    .premium-welcome-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .premium-action-primary,
-    .premium-action-secondary {
-        transition: none;
-    }
-}
-
-</style>
-<style id="endpoint360-final-polish">
-
-/* FINAL NANOBRICKS PREMIUM UI */
-
-/* More compact application header */
-
-.premium-topbar {
-    margin-bottom: 18px;
-    padding-bottom: 16px;
-}
-
-.premium-header-left {
-    gap: 7px;
-}
-
-.premium-header-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    font-size: 23px;
-}
-
-.premium-header-title h1 {
-    font-size: 27px;
-}
-
-/* Compact, elegant welcome section */
-
-.premium-welcome {
-    min-height: 195px;
-    margin-bottom: 25px;
-    padding: 23px 32px;
-    border-radius: 19px;
-}
-
-.premium-welcome-label {
-    margin-bottom: 8px;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-}
-
-.premium-welcome h2 {
-    margin-bottom: 9px;
-    font-size: clamp(26px, 2.4vw, 34px);
-    letter-spacing: -1.1px;
-}
-
-.premium-welcome p {
-    max-width: 510px;
-    font-size: 12px;
-    line-height: 1.65;
-}
-
-.premium-welcome-actions {
-    margin-top: 16px;
-    gap: 10px;
-}
-
-.premium-action-primary,
-.premium-action-secondary {
-    min-height: 38px;
-    padding: 8px 15px;
-    font-size: 11px;
-    border-radius: 10px;
-}
-
-/* Right-side premium illustration */
-
-.premium-welcome-visual {
-    min-height: 155px;
-    flex-basis: 235px;
-}
-
-.premium-device-card {
-    width: 210px;
-    padding: 18px;
-    border-radius: 16px;
-    transform: rotate(-3deg);
-}
-
-.premium-device-icon {
-    width: 38px;
-    height: 38px;
-    margin-bottom: 12px;
-}
-
-.premium-device-title {
-    font-size: 18px;
-}
-
-.premium-device-divider {
-    margin: 12px 0;
-}
-
-.premium-orbit-one {
-    width: 225px;
-    height: 225px;
-}
-
-.premium-orbit-two {
-    width: 300px;
-    height: 300px;
-}
-
-/* Compact assessment cards */
-
-.stats-grid {
-    gap: 15px;
-}
-
-.stat-card {
-    min-height: 130px;
-    padding: 19px 21px;
-    border-radius: 15px;
-}
-
-.stat-card strong {
-    margin: 8px 0 5px;
-    font-size: 30px;
-}
-
-.stat-label {
-    font-size: 11px;
-}
-
-.stat-note {
-    font-size: 11px;
-}
-
-/* Consistent professional panels */
-
-.panel,
-.insight-panel,
-.report-panel {
-    border-radius: 16px;
-}
-
-.panel {
-    padding: 22px;
-}
-
-.insights-grid {
-    gap: 16px;
-}
-
-.dashboard-section {
-    margin-bottom: 29px;
-}
-
-.section-heading {
-    margin-bottom: 16px;
-}
-
-.section-heading h2 {
-    font-size: 18px;
-}
-
-.section-heading p {
-    font-size: 11px;
-}
-
-/* Cleaner navigation */
-
-.sidebar {
-    width: 245px;
-    padding: 22px 13px;
-}
-
-.sidebar-nav {
-    gap: 3px;
-}
-
-.nav-item {
-    min-height: 43px;
-    padding: 10px 12px;
-    border-radius: 11px;
-    font-size: 12px;
-}
-
-.nav-item.active {
-    background: #eaf5ee;
-    color: #176b4c;
-}
-
-.nav-item:hover {
-    background: #f0f7f3;
-}
-
-.brand {
-    padding-bottom: 25px;
-}
-
-/* Cozy software background */
-
-body {
-    background: #f7f9f7;
-}
-
-.main-content {
-    padding-top: 27px;
-}
-
-/* Subtle tables */
-
-th {
-    background: #f5f8f6;
-}
-
-tbody tr:hover {
-    background: #f4faf6;
-}
-
-/* Smooth scrolling and section navigation */
-
-html {
-    scroll-behavior: smooth;
-}
-
-.dashboard-section {
-    scroll-margin-top: 20px;
-}
-
-/* Responsive polish */
-
-@media (max-width: 1000px) {
-    .premium-welcome-visual {
-        display: none;
-    }
-
-    .premium-welcome {
-        min-height: auto;
-    }
-}
-
-@media (max-width: 760px) {
-    .premium-welcome {
-        padding: 23px 20px;
-    }
-
-    .premium-welcome h2 {
-        font-size: 28px;
-    }
-
-    .stat-card {
-        min-height: 115px;
-        padding: 16px;
-    }
-
-    .main-content {
-        padding: 20px 16px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-</style>
+
+    <style id="endpoint360-premium-phase2">
+
+        .premium-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e7ede9;
+        }
+
+        .premium-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .premium-breadcrumb {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: #99a69f;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1.3px;
+        }
+
+        .premium-breadcrumb strong {
+            color: #24845d;
+        }
+
+        .premium-header-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .premium-header-icon {
+            display: grid;
+            place-items: center;
+            width: 49px;
+            height: 49px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            background: linear-gradient(135deg,#e7f5ec,#e8f1fc);
+            color: #24845d;
+            font-size: 27px;
+        }
+
+        .premium-header-title h1 {
+            margin: 3px 0 0;
+            font-size: clamp(25px,2.4vw,32px);
+            line-height: 1.2;
+            letter-spacing: -1px;
+            color: #243b33;
+        }
+
+        .premium-header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .premium-edition-badge {
+            padding: 10px 15px;
+            border-radius: 100px;
+            background: #edf3fb;
+            color: #557faf;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: .7px;
+        }
+
+        .premium-status-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 7px;
+            border-radius: 50%;
+            background: #279666;
+        }
+
+
+        /* Welcome section */
+
+        .premium-welcome {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            min-height: 255px;
+            margin-bottom: 32px;
+            padding: 36px 42px;
+            overflow: hidden;
+            border: 1px solid #deebe4;
+            border-radius: 22px;
+            background:
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(123,169,213,.17),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    115deg,
+                    #ffffff,
+                    #f1f9f4 60%,
+                    #eef5fc
+                );
+            box-shadow: 0 12px 32px rgba(36,76,52,.045);
+        }
+
+        .premium-welcome-copy {
+            position: relative;
+            z-index: 2;
+            max-width: 560px;
+        }
+
+        .premium-welcome-label {
+            margin-bottom: 13px;
+            color: #27865f;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+        }
+
+        .premium-welcome h2 {
+            margin: 0 0 15px;
+            color: #263d34;
+            font-size: clamp(28px,3vw,40px);
+            line-height: 1.18;
+            font-weight: 750;
+            letter-spacing: -1.4px;
+        }
+
+        .premium-welcome h2 span {
+            display: block;
+            color: #278d65;
+        }
+
+        .premium-welcome p {
+            max-width: 470px;
+            margin: 0;
+            color: #75887e;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        .premium-welcome-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .premium-action-primary,
+        .premium-action-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-height: 43px;
+            padding: 10px 18px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: transform .2s,background .2s;
+        }
+
+        .premium-action-primary {
+            background: #26875f;
+            color: #ffffff;
+            box-shadow: 0 5px 14px rgba(38,135,95,.14);
+        }
+
+        .premium-action-primary:hover {
+            background: #186d4d;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .premium-action-secondary {
+            border: 1px solid #dae9e0;
+            background: #ffffff;
+            color: #347758;
+        }
+
+        .premium-action-secondary:hover {
+            background: #f3faf5;
+            transform: translateY(-2px);
+        }
+
+
+        /* Decorative device illustration */
+
+        .premium-welcome-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 265px;
+            min-height: 200px;
+        }
+
+        .premium-orbit {
+            position: absolute;
+            border: 1px solid rgba(40,141,99,.13);
+            border-radius: 50%;
+        }
+
+        .premium-orbit-one {
+            width: 275px;
+            height: 275px;
+        }
+
+        .premium-orbit-two {
+            width: 360px;
+            height: 360px;
+        }
+
+        .premium-device-card {
+            position: relative;
+            z-index: 1;
+            width: 235px;
+            padding: 25px;
+            border: 1px solid #dfede4;
+            border-radius: 19px;
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 15px 35px rgba(36,80,52,.09);
+            transform: rotate(-4deg);
+        }
+
+        .premium-device-icon {
+            display: grid;
+            place-items: center;
+            width: 45px;
+            height: 45px;
+            margin-bottom: 17px;
+            border-radius: 14px;
+            background: #e8f6ed;
+            color: #259267;
+            font-size: 24px;
+        }
+
+        .premium-device-title {
+            color: #273e34;
+            font-size: 21px;
+            font-weight: 750;
+        }
+
+        .premium-device-subtitle {
+            margin-top: 5px;
+            color: #87978c;
+            font-size: 11px;
+        }
+
+        .premium-device-divider {
+            height: 1px;
+            margin: 17px 0;
+            background: #edf2ee;
+        }
+
+        .premium-device-state {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            color: #53856b;
+            font-size: 11px;
+        }
+
+        .premium-device-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2fa474;
+        }
+
+        @media (max-width: 980px) {
+            .premium-welcome-visual {
+                display: none;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .premium-topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .premium-welcome {
+                padding: 26px 22px;
+                min-height: auto;
+            }
+
+            .premium-welcome h2 {
+                font-size: 29px;
+            }
+
+            .premium-welcome-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .premium-action-primary,
+            .premium-action-secondary {
+                transition: none;
+            }
+        }
+
+    </style>
+
+
+    <!-- Existing premium interface styling -->
+
+    <style id="endpoint360-final-polish">
+
+        .premium-topbar {
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+        }
+
+        .premium-header-left {
+            gap: 7px;
+        }
+
+        .premium-header-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .premium-header-title h1 {
+            font-size: 27px;
+        }
+
+        .premium-welcome {
+            min-height: 195px;
+            margin-bottom: 25px;
+            padding: 23px 32px;
+            border-radius: 19px;
+        }
+
+        .premium-welcome-label {
+            margin-bottom: 8px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+        }
+
+        .premium-welcome h2 {
+            margin-bottom: 9px;
+            font-size: clamp(26px, 2.4vw, 34px);
+            letter-spacing: -1.1px;
+        }
+
+        .premium-welcome p {
+            max-width: 510px;
+            font-size: 12px;
+            line-height: 1.65;
+        }
+
+        .premium-welcome-actions {
+            margin-top: 16px;
+            gap: 10px;
+        }
+
+        .premium-action-primary,
+        .premium-action-secondary {
+            min-height: 38px;
+            padding: 8px 15px;
+            font-size: 11px;
+            border-radius: 10px;
+        }
+
+        .premium-welcome-visual {
+            min-height: 155px;
+            flex-basis: 235px;
+        }
+
+        .premium-device-card {
+            width: 210px;
+            padding: 18px;
+            border-radius: 16px;
+            transform: rotate(-3deg);
+        }
+
+        .premium-device-icon {
+            width: 38px;
+            height: 38px;
+            margin-bottom: 12px;
+        }
+
+        .premium-device-title {
+            font-size: 18px;
+        }
+
+        .premium-device-divider {
+            margin: 12px 0;
+        }
+
+        .premium-orbit-one {
+            width: 225px;
+            height: 225px;
+        }
+
+        .premium-orbit-two {
+            width: 300px;
+            height: 300px;
+        }
+
+        .stats-grid {
+            gap: 15px;
+        }
+
+        .stat-card {
+            min-height: 130px;
+            padding: 19px 21px;
+            border-radius: 15px;
+        }
+
+        .stat-card strong {
+            margin: 8px 0 5px;
+            font-size: 30px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+        }
+
+        .stat-note {
+            font-size: 11px;
+        }
+
+        .panel,
+        .insight-panel,
+        .report-panel {
+            border-radius: 16px;
+        }
+
+        .panel {
+            padding: 22px;
+        }
+
+        .insights-grid {
+            gap: 16px;
+        }
+
+        .dashboard-section {
+            margin-bottom: 29px;
+        }
+
+        .section-heading {
+            margin-bottom: 16px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+        }
+
+        .section-heading p {
+            font-size: 11px;
+        }
+
+        .sidebar {
+            width: 245px;
+            padding: 22px 13px;
+        }
+
+        .sidebar-nav {
+            gap: 3px;
+        }
+
+        .nav-item {
+            min-height: 43px;
+            padding: 10px 12px;
+            border-radius: 11px;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            background: #eaf5ee;
+            color: #176b4c;
+        }
+
+        .nav-item:hover {
+            background: #f0f7f3;
+        }
+
+        .brand {
+            padding-bottom: 25px;
+        }
+
+        body {
+            background: #f7f9f7;
+        }
+
+        .main-content {
+            padding-top: 27px;
+        }
+
+        th {
+            background: #f5f8f6;
+        }
+
+        tbody tr:hover {
+            background: #f4faf6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .dashboard-section {
+            scroll-margin-top: 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .premium-welcome-visual {
+                display: none;
+            }
+
+            .premium-welcome {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .premium-welcome {
+                padding: 23px 20px;
+            }
+
+            .premium-welcome h2 {
+                font-size: 28px;
+            }
+
+            .stat-card {
+                min-height: 115px;
+                padding: 16px;
+            }
+
+            .main-content {
+                padding: 20px 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+    </style>
+
+
+    <!-- New compliance dashboard styling -->
+
+    <style id="endpoint360-compliance-styles">
+
+        .compliance-panel {
+            margin-top: 18px;
+        }
+
+        .compliance-score-grid {
+            margin-top: 18px;
+            margin-bottom: 18px;
+        }
+
+        .compliance-score-card {
+            border-top: 3px solid #d5a13d;
+        }
+
+        .compliance-coverage-card {
+            border-top: 3px solid #258b66;
+        }
+
+        .compliance-progress-track {
+            width: 100%;
+            height: 8px;
+            margin: 12px 0;
+            background: #edf2ee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .compliance-progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: 8px;
+            transition: width .3s ease;
+        }
+
+        .compliance-score-fill {
+            background: #d5a13d;
+        }
+
+        .compliance-coverage-fill {
+            background: #258b66;
+        }
+
+        .compliance-pass-card {
+            border-top: 3px solid #26965c;
+        }
+
+        .compliance-fail-card {
+            border-top: 3px solid #d64545;
+        }
+
+        .compliance-warning-card {
+            border-top: 3px solid #dda32d;
+        }
+
+        .compliance-unknown-card {
+            border-top: 3px solid #969ba3;
+        }
+
+        .compliance-subsection {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #e7ede9;
+        }
+
+        .compliance-subsection .panel-heading {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .compliance-subsection .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .compliance-metadata {
+            margin-top: 24px;
+            margin-bottom: 24px;
+        }
+
+        .compliance-metadata strong {
+            overflow-wrap: anywhere;
+        }
+
+        .compliance-panel td {
+            overflow-wrap: anywhere;
+        }
+
+        .compliance-help-text {
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        .compliance-section-notice {
+            margin-top: 18px;
+        }
+
+        @media (max-width: 760px) {
+
+            .compliance-subsection {
+                margin-top: 22px;
+                padding-top: 18px;
+            }
+
+            .compliance-panel .panel-heading {
+                flex-wrap: wrap;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .compliance-progress-fill {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
 </head>
 
+
 <body>
+
 <div class="app-layout">
 
+    <!-- ==========================================
+         SIDEBAR NAVIGATION
+         ========================================== -->
+
     <aside class="sidebar">
+
         <div class="brand">
-            <img src="assets/nano-log.png" alt="Nanobricks logo" class="brand-logo">
+
+            <img src="assets/nano-log.png"
+                 alt="Nanobricks logo"
+                 class="brand-logo">
+
             <div class="brand-text">
                 <h2>Nanobricks</h2>
                 <span>ENDPOINT360</span>
             </div>
+
         </div>
 
-        <div class="sidebar-section-label">WORKSPACE</div>
+        <div class="sidebar-section-label">
+            WORKSPACE
+        </div>
 
-        <nav class="sidebar-nav" aria-label="Main navigation">
+        <nav class="sidebar-nav"
+             aria-label="Main navigation">
+
             <a href="#overview" class="nav-item active">
-                <span class="nav-icon">&#9638;</span> Overview
+                <span class="nav-icon">&#9638;</span>
+                Overview
             </a>
+
             <a href="#device" class="nav-item">
-                <span class="nav-icon">&#9635;</span> Device Inventory
+                <span class="nav-icon">&#9635;</span>
+                Device Inventory
             </a>
+
             <a href="#security" class="nav-item">
-                <span class="nav-icon">&#9671;</span> Security &amp; Compliance
+                <span class="nav-icon">&#9671;</span>
+                Security &amp; Compliance
             </a>
+
             <a href="#windows-updates" class="nav-item">
-                <span class="nav-icon">&#8635;</span> Windows Updates
+                <span class="nav-icon">&#8635;</span>
+                Windows Updates
             </a>
+
             <a href="#software" class="nav-item">
-                <span class="nav-icon">&#9776;</span> Software Inventory
+                <span class="nav-icon">&#9776;</span>
+                Software Inventory
             </a>
+
             <a href="#recommendations" class="nav-item">
-                <span class="nav-icon">&#9888;</span> Recommendations
+                <span class="nav-icon">&#9888;</span>
+                Recommendations
             </a>
+
             <a href="#reports" class="nav-item">
-                <span class="nav-icon">&#9636;</span> Reports
+                <span class="nav-icon">&#9636;</span>
+                Reports
             </a>
+
         </nav>
 
         <div class="sidebar-footer">
             <p>Endpoint360 Free v0.6.0</p>
             <span>Powered by Nanobricks</span>
         </div>
+
     </aside>
+
+
+    <!-- ==========================================
+         MAIN WORKSPACE
+         ========================================== -->
 
     <main class="main-content">
 
+
+        <!-- Application Header -->
+
         <header class="topbar premium-topbar">
 
-    <div class="premium-header-left">
-        <div class="premium-breadcrumb">
-            <span>WORKSPACE</span>
-            <span>/</span>
-            <strong>OVERVIEW</strong>
-        </div>
+            <div class="premium-header-left">
 
-        <div class="premium-header-title">
-            <div class="premium-header-icon">&#10022;</div>
+                <div class="premium-breadcrumb">
+                    <span>WORKSPACE</span>
+                    <span>/</span>
+                    <strong>OVERVIEW</strong>
+                </div>
 
-            <div>
-                <span class="eyebrow">
-                    NANOBRICKS ENDPOINT360
+                <div class="premium-header-title">
+
+                    <div class="premium-header-icon">
+                        &#10022;
+                    </div>
+
+                    <div>
+
+                        <span class="eyebrow">
+                            NANOBRICKS ENDPOINT360
+                        </span>
+
+                        <h1>Device Workspace</h1>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="topbar-actions premium-header-actions">
+
+                <span class="premium-edition-badge">
+                    FREE EDITION
                 </span>
 
-                <h1>Device Workspace</h1>
-            </div>
-        </div>
-    </div>
+                <span class="mode-badge">
+                    <span class="premium-status-dot"></span>
+                    READ-ONLY ASSESSMENT
+                </span>
 
-    <div class="topbar-actions premium-header-actions">
-        <span class="premium-edition-badge">
-            FREE EDITION
-        </span>
-
-        <span class="mode-badge">
-            <span class="premium-status-dot"></span>
-            READ-ONLY ASSESSMENT
-        </span>
-    </div>
-
-</header>
-
-<section
-    id="premium-device-workspace"
-    class="premium-welcome"
-    aria-label="Endpoint360 workspace introduction">
-
-    <div class="premium-welcome-copy">
-
-        <div class="premium-welcome-label">
-            YOUR DEVICE. ONE CLEAR VIEW.
-        </div>
-
-        <h2>
-            A better view of your
-            <span>digital workspace.</span>
-        </h2>
-
-        <p>
-            Explore your Windows device's security,
-            system health, software and updates,
-            all beautifully organized in one place.
-        </p>
-
-        <div class="premium-welcome-actions">
-
-            <a
-                class="premium-action-primary"
-                href="#device">
-                Explore Device
-                <span aria-hidden="true">&#8594;</span>
-            </a>
-
-            <a
-                class="premium-action-secondary"
-                href="#security">
-                Security Overview
-            </a>
-
-        </div>
-
-    </div>
-
-    <div class="premium-welcome-visual" aria-hidden="true">
-
-        <div class="premium-orbit premium-orbit-one"></div>
-        <div class="premium-orbit premium-orbit-two"></div>
-
-        <div class="premium-device-card">
-
-            <div class="premium-device-icon">
-                &#10003;
             </div>
 
-            <div class="premium-device-title">
-                Endpoint360
+        </header>
+
+
+        <!-- ==========================================
+             WELCOME SECTION
+             ========================================== -->
+
+        <section id="premium-device-workspace"
+                 class="premium-welcome"
+                 aria-label="Endpoint360 workspace introduction">
+
+            <div class="premium-welcome-copy">
+
+                <div class="premium-welcome-label">
+                    YOUR DEVICE. ONE CLEAR VIEW.
+                </div>
+
+                <h2>
+                    A better view of your
+                    <span>digital workspace.</span>
+                </h2>
+
+                <p>
+                    Explore your Windows device's security,
+                    system health, software and updates,
+                    all beautifully organized in one place.
+                </p>
+
+                <div class="premium-welcome-actions">
+
+                    <a class="premium-action-primary"
+                       href="#device">
+
+                        Explore Device
+                        <span aria-hidden="true">&#8594;</span>
+
+                    </a>
+
+                    <a class="premium-action-secondary"
+                       href="#security">
+
+                        Security Overview
+
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="premium-device-subtitle">
-                Security &amp; Device Health
+
+            <div class="premium-welcome-visual"
+                 aria-hidden="true">
+
+                <div class="premium-orbit premium-orbit-one"></div>
+
+                <div class="premium-orbit premium-orbit-two"></div>
+
+                <div class="premium-device-card">
+
+                    <div class="premium-device-icon">
+                        &#10003;
+                    </div>
+
+                    <div class="premium-device-title">
+                        Endpoint360
+                    </div>
+
+                    <div class="premium-device-subtitle">
+                        Security &amp; Device Health
+                    </div>
+
+                    <div class="premium-device-divider"></div>
+
+                    <div class="premium-device-state">
+
+                        <span class="premium-device-dot"></span>
+
+                        Read-only assessment
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="premium-device-divider"></div>
+        </section>
 
-            <div class="premium-device-state">
-                <span class="premium-device-dot"></span>
-                Read-only assessment
-            </div>
 
-        </div>
-
-    </div>
-
-</section>
+        <!-- ==========================================
+             ASSESSMENT OVERVIEW
+             ========================================== -->
 
         <section id="overview" class="dashboard-section">
+
             <div class="section-heading">
+
                 <div>
                     <h2>Assessment Overview</h2>
                     <p>Latest saved endpoint assessment</p>
                 </div>
-                <span id="data-status" class="status attention">
+
+                <span id="data-status"
+                      class="status attention">
+
                     Demonstration data
+
                 </span>
+
             </div>
+
 
             <div class="stats-grid">
+
                 <article class="stat-card">
-                    <span class="stat-label">Assessment Modules</span>
+
+                    <span class="stat-label">
+                        Assessment Modules
+                    </span>
+
                     <strong id="module-count">--</strong>
-                    <span class="stat-note">Successfully executed modules</span>
+
+                    <span class="stat-note">
+                        Successfully executed modules
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
-                    <span class="stat-label">Installed Applications</span>
+
+                    <span class="stat-label">
+                        Installed Applications
+                    </span>
+
                     <strong id="application-count">--</strong>
-                    <span class="stat-note">Detected software</span>
+
+                    <span class="stat-note">
+                        Detected software
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
-                    <span class="stat-label">Available Updates</span>
+
+                    <span class="stat-label">
+                        Available Updates
+                    </span>
+
                     <strong id="update-count">--</strong>
-                    <span class="stat-note">Software updates requiring review</span>
+
+                    <span class="stat-note">
+                        Software updates requiring review
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
-                    <span class="stat-label">Restricted Security Checks</span>
+
+                    <span class="stat-label">
+                        Restricted Security Checks
+                    </span>
+
                     <strong id="restricted-count">--</strong>
-                    <span class="stat-note">Checks requiring additional access</span>
+
+                    <span class="stat-note">
+                        Checks requiring additional access
+                    </span>
+
                 </article>
+
             </div>
 
-            <div class="panel-heading" style="margin-top: 28px;">
+
+            <div class="panel-heading"
+                 style="margin-top: 28px;">
+
                 <h3>Assessment Insights</h3>
+
                 <span class="small-label">
                     Collection status, not a compliance score
                 </span>
+
             </div>
+
 
             <div class="insights-grid">
-                <article class="panel insight-panel">
-                    <h3>Module Execution</h3>
-                    <div id="module-chart" class="chart-container">
-                        <p class="small-label">Waiting for assessment data</p>
-                    </div>
-                </article>
 
                 <article class="panel insight-panel">
-                    <h3>Security Check Visibility</h3>
-                    <div id="security-chart" class="chart-container">
-                        <p class="small-label">Waiting for assessment data</p>
+
+                    <h3>Module Execution</h3>
+
+                    <div id="module-chart"
+                         class="chart-container">
+
+                        <p class="small-label">
+                            Waiting for assessment data
+                        </p>
+
                     </div>
+
                 </article>
+
+
+                <article class="panel insight-panel">
+
+                    <h3>Security Check Visibility</h3>
+
+                    <div id="security-chart"
+                         class="chart-container">
+
+                        <p class="small-label">
+                            Waiting for assessment data
+                        </p>
+
+                    </div>
+
+                </article>
+
             </div>
+
 
             <div class="notice">
-                <strong>Assessment status is not a compliance score.</strong>
+
+                <strong>
+                    Assessment status is not a compliance score.
+                </strong>
+
                 <p>
-                    Successful collection does not guarantee a secure configuration.
-                    Unknown or restricted controls require further verification.
+                    Successful collection does not guarantee
+                    a secure configuration. Unknown or restricted
+                    controls require further verification.
                 </p>
+
             </div>
+
         </section>
 
+
+        <!-- ==========================================
+             DEVICE INVENTORY
+             ========================================== -->
+
         <section id="device" class="dashboard-section">
+
             <div class="section-heading">
+
                 <div>
+
                     <h2>Device Inventory</h2>
-                    <p>Operating system, hardware and storage information</p>
+
+                    <p>
+                        Operating system, hardware and storage information
+                    </p>
+
                 </div>
+
             </div>
 
+
             <div class="panel">
+
                 <div class="detail-grid">
+
                     <div class="detail-item">
                         <span>Computer Name</span>
                         <strong id="computer-name">--</strong>
                     </div>
+
                     <div class="detail-item">
                         <span>Operating System</span>
                         <strong id="operating-system">--</strong>
                     </div>
+
                     <div class="detail-item">
                         <span>Processor</span>
                         <strong id="processor">--</strong>
                     </div>
+
                     <div class="detail-item">
                         <span>Installed RAM</span>
                         <strong id="ram">--</strong>
                     </div>
+
                     <div class="detail-item">
                         <span>Storage Drives</span>
                         <strong id="drive-count">--</strong>
                     </div>
+
                     <div class="detail-item">
                         <span>Assessment Completed</span>
                         <strong id="assessment-time">--</strong>
                     </div>
+
                 </div>
+
             </div>
 
+
             <div class="panel" style="margin-top: 18px;">
+
                 <div class="panel-heading">
                     <h3>Storage Inventory</h3>
                 </div>
+
                 <div class="table-wrapper">
+
                     <table>
+
                         <thead>
                             <tr>
                                 <th>Drive</th>
@@ -857,414 +1140,1363 @@ html {
                                 <th>Free Space</th>
                             </tr>
                         </thead>
+
                         <tbody id="storage-table-body">
+
                             <tr>
-                                <td colspan="4">Waiting for assessment data</td>
+                                <td colspan="4">
+                                    Waiting for assessment data
+                                </td>
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
+
         </section>
 
+
+        <!-- ==========================================
+             SECURITY AND COMPLIANCE
+             ========================================== -->
+
         <section id="security" class="dashboard-section">
+
             <div class="section-heading">
+
                 <div>
+
                     <h2>Security &amp; Compliance</h2>
-                    <p>Security control visibility and assessment limitations</p>
+
+                    <p>
+                        Endpoint security posture, baseline compliance
+                        and evidence coverage
+                    </p>
+
                 </div>
+
             </div>
 
+
+            <!-- Windows Security Collection -->
+
             <div class="panel">
+
                 <div class="panel-heading">
+
                     <h3>Windows Security Controls</h3>
-                    <select id="security-filter" class="dashboard-select"
+
+                    <select id="security-filter"
+                            class="dashboard-select"
                             aria-label="Filter security checks">
+
                         <option value="all">All checks</option>
+
                         <option value="collected">Collected</option>
+
                         <option value="restricted">Restricted</option>
+
                         <option value="other">Other / Unknown</option>
+
                     </select>
+
                 </div>
 
+
                 <div class="table-wrapper">
+
                     <table>
+
                         <thead>
+
                             <tr>
+
                                 <th>Security Control</th>
                                 <th>Collection Status</th>
                                 <th>Assessment Details</th>
+
                             </tr>
+
                         </thead>
+
                         <tbody id="security-table-body">
+
                             <tr>
-                                <td colspan="3">Waiting for assessment data</td>
+                                <td colspan="3">
+                                    Waiting for assessment data
+                                </td>
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
 
-            <div class="panel" style="margin-top: 18px;">
-    <div class="panel-heading">
-        <h3>Security Compliance Assessment</h3>
-        <span id="compliance-status" class="status unknown">
-            Loading compliance...
-        </span>
-    </div>
 
-    <p class="small-label">
-        Nanobricks Endpoint Security Baseline v0.1.
-        Results are based on collected evidence.
-        Not a regulatory certification.
-    </p>
+            <!-- Advanced Compliance Dashboard -->
 
-    <div class="stats-grid"
-         style="margin-top: 18px; margin-bottom: 18px;">
+            <div class="panel compliance-panel">
 
-        <article class="stat-card">
-            <span class="stat-label">Compliance Score</span>
-            <strong id="compliance-score">--</strong>
-            <span class="small-label">
-                Percentage of evaluated controls passing
-            </span>
-        </article>
+                <div class="panel-heading">
 
-        <article class="stat-card">
-            <span class="stat-label">Evaluated Controls</span>
-            <strong id="compliance-evaluated">--</strong>
-            <span class="small-label">
-                Excludes controls not assessed
-            </span>
-        </article>
+                    <h3>Security Compliance Assessment</h3>
 
-    </div>
+                    <span id="compliance-status"
+                          class="status unknown"
+                          role="status">
 
-    <div id="compliance-summary" class="stats-grid"
-         style="margin-top: 18px; margin-bottom: 18px;">
+                        Loading compliance...
 
-        <article class="stat-card">
-            <span class="stat-label">Pass</span>
-            <strong id="compliance-pass">--</strong>
-        </article>
+                    </span>
 
-        <article class="stat-card">
-            <span class="stat-label">Fail</span>
-            <strong id="compliance-fail">--</strong>
-        </article>
+                </div>
 
-        <article class="stat-card">
-            <span class="stat-label">Warning</span>
-            <strong id="compliance-warning">--</strong>
-        </article>
 
-        <article class="stat-card">
-            <span class="stat-label">Not Assessed</span>
-            <strong id="compliance-not-assessed">--</strong>
-        </article>
-    </div>
+                <p class="small-label">
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>Security Control</th>
-                    <th>Compliance Result</th>
-                    <th>Severity</th>
-                    <th>Evidence</th>
-                    <th>Recommendation</th>
-                </tr>
-            </thead>
-            <tbody id="compliance-table-body">
-                <tr>
-                    <td colspan="5">
-                        Waiting for compliance data
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+                    <span id="compliance-baseline">
+                        Waiting for baseline information
+                    </span>
+
+                    &bull; Read-only assessment
+                    &bull; Not a regulatory certification
+
+                </p>
+
+
+                <!-- Compliance Metrics -->
+
+                <div class="stats-grid compliance-score-grid">
+
+
+                    <!-- Compliance Score -->
+
+                    <article class="stat-card compliance-score-card">
+
+                        <span class="stat-label">
+                            Compliance Score
+                        </span>
+
+                        <strong id="compliance-score">--</strong>
+
+                        <div class="compliance-progress-track">
+
+                            <div id="compliance-score-progress"
+                                 class="compliance-progress-fill compliance-score-fill"
+                                 role="progressbar"
+                                 aria-label="Compliance score"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"
+                                 aria-valuenow="0">
+
+                            </div>
+
+                        </div>
+
+                        <span class="stat-note">
+                            Percentage of evaluated controls passing
+                        </span>
+
+                    </article>
+
+
+                    <!-- Evidence Coverage -->
+
+                    <article class="stat-card compliance-coverage-card">
+
+                        <span class="stat-label">
+                            Evidence Coverage
+                        </span>
+
+                        <strong id="compliance-evidence-coverage">
+                            --
+                        </strong>
+
+                        <div class="compliance-progress-track">
+
+                            <div id="compliance-coverage-progress"
+                                 class="compliance-progress-fill compliance-coverage-fill"
+                                 role="progressbar"
+                                 aria-label="Evidence coverage"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"
+                                 aria-valuenow="0">
+
+                            </div>
+
+                        </div>
+
+                        <span class="stat-note">
+                            Percentage of controls evaluated
+                        </span>
+
+                    </article>
+
+
+                    <!-- Evaluated Controls -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">
+                            Evaluated Controls
+                        </span>
+
+                        <strong>
+
+                            <span id="compliance-evaluated">--</span>
+                            /
+                            <span id="compliance-total">--</span>
+
+                        </strong>
+
+                        <span class="stat-note">
+                            Controls with usable evaluation results
+                        </span>
+
+                    </article>
+
+
+                    <!-- Security Findings -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">
+                            Security Findings
+                        </span>
+
+                        <strong id="compliance-findings">--</strong>
+
+                        <span class="stat-note">
+                            Failed controls and warnings
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Control Distribution -->
+
+                <div class="panel-heading"
+                     style="margin-top: 24px;">
+
+                    <h3>Control Distribution</h3>
+
+                    <span class="small-label">
+                        Security baseline results
+                    </span>
+
+                </div>
+
+
+                <div id="compliance-summary"
+                     class="stats-grid compliance-score-grid">
+
+
+                    <article class="stat-card compliance-pass-card">
+
+                        <span class="stat-label">
+                            Passed Controls
+                        </span>
+
+                        <strong id="compliance-pass">--</strong>
+
+                        <span class="stat-note">
+                            Baseline requirements satisfied
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card compliance-fail-card">
+
+                        <span class="stat-label">
+                            Failed Controls
+                        </span>
+
+                        <strong id="compliance-fail">--</strong>
+
+                        <span class="stat-note">
+                            Confirmed baseline failures
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card compliance-warning-card">
+
+                        <span class="stat-label">
+                            Warnings
+                        </span>
+
+                        <strong id="compliance-warning">--</strong>
+
+                        <span class="stat-note">
+                            Controls requiring further review
+                        </span>
+
+                    </article>
+
+
+                    <article class="stat-card compliance-unknown-card">
+
+                        <span class="stat-label">
+                            Not Assessed
+                        </span>
+
+                        <strong id="compliance-not-assessed">
+                            --
+                        </strong>
+
+                        <span class="stat-note">
+                            Evidence unavailable or incomplete
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Compliance Metadata -->
+
+                <div class="detail-grid compliance-metadata">
+
+
+                    <div class="detail-item">
+
+                        <span>Compliance Assessment Status</span>
+
+                        <strong id="compliance-assessment-status">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Overall Review Status</span>
+
+                        <strong id="compliance-review-status">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Compliance Engine Version</span>
+
+                        <strong id="compliance-engine-version">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="notice">
+
+                    <strong>
+                        Compliance score and evidence coverage
+                        are different.
+                    </strong>
+
+                    <p>
+                        A high compliance score does not guarantee
+                        complete security coverage. Controls that
+                        are not assessed require further verification
+                        and must not be treated as passed controls.
+                    </p>
+
+                </div>
+
+
+                <!-- Severity Summary -->
+
+                <section class="compliance-subsection"
+                         aria-labelledby="compliance-severity-heading">
+
+                    <div class="panel-heading">
+
+                        <h3 id="compliance-severity-heading">
+                            Findings by Severity
+                        </h3>
+
+                        <span class="small-label">
+                            Control importance and review priority
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Severity</th>
+                                    <th scope="col">Failed</th>
+                                    <th scope="col">Warnings</th>
+                                    <th scope="col">Not Assessed</th>
+                                    <th scope="col">Total Findings</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="compliance-severity-body">
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        Waiting for severity information
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <p class="small-label compliance-help-text">
+
+                        Severity represents control importance,
+                        not confirmed exploitability.
+
+                    </p>
+
+                </section>
+
+
+                <!-- Category Compliance -->
+
+                <section class="compliance-subsection"
+                         aria-labelledby="compliance-category-heading">
+
+                    <div class="panel-heading">
+
+                        <h3 id="compliance-category-heading">
+                            Security Category Overview
+                        </h3>
+
+                        <span class="small-label">
+                            Compliance and evidence coverage by category
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Security Category</th>
+
+                                    <th scope="col">Total Controls</th>
+
+                                    <th scope="col">Passed</th>
+
+                                    <th scope="col">Compliance Score</th>
+
+                                    <th scope="col">Evidence Coverage</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="compliance-category-body">
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        Waiting for category information
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Prioritized Recommendations -->
+
+                <section class="compliance-subsection"
+                         aria-labelledby="compliance-recommendations-heading">
+
+                    <div class="panel-heading">
+
+                        <h3 id="compliance-recommendations-heading">
+                            Prioritized Security Recommendations
+                        </h3>
+
+                        <span class="small-label">
+                            Recommended actions for IT administrators
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Priority</th>
+
+                                    <th scope="col">Security Control</th>
+
+                                    <th scope="col">Result</th>
+
+                                    <th scope="col">Severity</th>
+
+                                    <th scope="col">Recommended Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="compliance-recommendations-body">
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        Waiting for security recommendations
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <p class="small-label compliance-help-text">
+
+                        Endpoint360 does not automatically change
+                        security settings. Recommendations should
+                        be reviewed and approved by authorized
+                        IT personnel.
+
+                    </p>
+
+                </section>
+
+
+                <!-- Evidence Gaps -->
+
+                <section class="compliance-subsection"
+                         aria-labelledby="compliance-evidence-heading">
+
+                    <div class="panel-heading">
+
+                        <h3 id="compliance-evidence-heading">
+                            Evidence Gaps
+                        </h3>
+
+                        <span class="small-label">
+                            Controls requiring additional verification
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Security Control</th>
+
+                                    <th scope="col">Severity</th>
+
+                                    <th scope="col">Reason</th>
+
+                                    <th scope="col">Recommended Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="compliance-evidence-gaps-body">
+
+                                <tr>
+
+                                    <td colspan="4">
+                                        Waiting for evidence information
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="notice compliance-section-notice">
+
+                        <strong>
+                            Administrator access may be required.
+                        </strong>
+
+                        <p>
+                            Some Windows security controls require
+                            elevated privileges. If authorized,
+                            run Endpoint360 as administrator
+                            to collect additional evidence.
+                            Unsupported controls may still
+                            remain unassessed.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Detailed Compliance Controls -->
+
+                <section class="compliance-subsection"
+                         aria-labelledby="compliance-details-heading">
+
+                    <div class="panel-heading">
+
+                        <h3 id="compliance-details-heading">
+                            Detailed Compliance Results
+                        </h3>
+
+                        <span class="small-label">
+                            Individual security baseline evaluations
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Security Control</th>
+
+                                    <th scope="col">Compliance Result</th>
+
+                                    <th scope="col">Severity</th>
+
+                                    <th scope="col">Evidence</th>
+
+                                    <th scope="col">Recommendation</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="compliance-table-body">
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        Waiting for compliance data
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Compliance Methodology -->
+
+                <section class="compliance-subsection"
+                         aria-labelledby="compliance-methodology-heading">
+
+                    <div class="panel-heading">
+
+                        <h3 id="compliance-methodology-heading">
+                            Assessment Methodology
+                        </h3>
+
+                    </div>
+
+
+                    <div class="detail-grid">
+
+
+                        <div class="detail-item">
+
+                            <span>Compliance Score Method</span>
+
+                            <p id="compliance-score-method"
+                               class="small-label compliance-help-text">
+
+                                Waiting for scoring information
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span>Evidence Coverage Method</span>
+
+                            <p id="compliance-coverage-method"
+                               class="small-label compliance-help-text">
+
+                                Waiting for coverage information
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notice compliance-section-notice">
+
+                        <strong>
+                            Nanobricks Endpoint360 —
+                            Read-only assessment
+                        </strong>
+
+                        <p>
+                            This report evaluates device configuration
+                            against the Nanobricks endpoint security
+                            baseline. It is not a formal regulatory
+                            compliance certification, penetration
+                            test or guarantee of device security.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
         </section>
 
-        <section id="windows-updates" class="dashboard-section">
+
+        <!-- ==========================================
+             WINDOWS UPDATES
+             ========================================== -->
+
+        <section id="windows-updates"
+                 class="dashboard-section">
+
 
             <div class="section-heading">
+
                 <div>
+
                     <h2>Windows Updates</h2>
-                    <p>Operating system patch visibility, update history and restart assessment</p>
+
+                    <p>
+                        Operating system patch visibility,
+                        update history and restart assessment
+                    </p>
+
                 </div>
 
-                <span id="windows-update-status" class="status unknown">
+                <span id="windows-update-status"
+                      class="status unknown">
+
                     Waiting for assessment
+
                 </span>
+
             </div>
+
 
             <div class="stats-grid windows-stats-grid">
 
+
                 <article class="stat-card">
-                    <span class="stat-label">Pending Windows Updates</span>
+
+                    <span class="stat-label">
+                        Pending Windows Updates
+                    </span>
+
                     <strong id="windows-pending-count">--</strong>
-                    <span class="stat-note">Updates reported by Windows Update Agent</span>
+
+                    <span class="stat-note">
+                        Updates reported by Windows Update Agent
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
-                    <span class="stat-label">Restart Required</span>
+
+                    <span class="stat-label">
+                        Restart Required
+                    </span>
+
                     <strong id="windows-restart-value">--</strong>
-                    <span class="stat-note">Based on collected restart indicators</span>
+
+                    <span class="stat-note">
+                        Based on collected restart indicators
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
-                    <span class="stat-label">Update History</span>
+
+                    <span class="stat-label">
+                        Update History
+                    </span>
+
                     <strong id="windows-history-count">--</strong>
-                    <span class="stat-note">Total entries reported by Windows</span>
+
+                    <span class="stat-note">
+                        Total entries reported by Windows
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
-                    <span class="stat-label">Last Successful Installation</span>
-                    <strong id="windows-last-success" class="windows-date-value">--</strong>
-                    <span class="stat-note">From the recent history sample</span>
+
+                    <span class="stat-label">
+                        Last Successful Installation
+                    </span>
+
+                    <strong id="windows-last-success"
+                            class="windows-date-value">
+
+                        --
+
+                    </strong>
+
+                    <span class="stat-note">
+                        From the recent history sample
+                    </span>
+
                 </article>
 
             </div>
+
+
+            <!-- Pending Updates -->
 
             <div class="panel windows-panel">
 
                 <div class="panel-heading">
+
                     <h3>Pending Windows Updates</h3>
-                    <span class="small-label">Read-only assessment</span>
+
+                    <span class="small-label">
+                        Read-only assessment
+                    </span>
+
                 </div>
 
+
                 <div class="table-wrapper">
+
                     <table>
+
                         <thead>
+
                             <tr>
+
                                 <th>Update Title</th>
                                 <th>KB Article</th>
                                 <th>Severity</th>
                                 <th>Downloaded</th>
                                 <th>Restart Flag</th>
+
                             </tr>
+
                         </thead>
 
+
                         <tbody id="windows-pending-table">
+
                             <tr>
-                                <td colspan="5">Waiting for assessment data</td>
+
+                                <td colspan="5">
+                                    Waiting for assessment data
+                                </td>
+
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
 
             </div>
 
+
+            <!-- Restart Assessment -->
+
             <div class="panel windows-panel">
 
                 <div class="panel-heading">
+
                     <h3>Restart Assessment</h3>
-                    <span id="windows-restart-status" class="status unknown">
+
+                    <span id="windows-restart-status"
+                          class="status unknown">
+
                         Unknown
+
                     </span>
+
                 </div>
+
 
                 <div class="detail-grid">
+
+
                     <div class="detail-item">
+
                         <span>Restart Required</span>
+
                         <strong id="windows-restart-detail">--</strong>
+
                     </div>
 
+
                     <div class="detail-item">
+
                         <span>Indicators Detected</span>
+
                         <strong id="windows-indicator-count">--</strong>
+
                     </div>
 
+
                     <div class="detail-item">
+
                         <span>Indicators Checked</span>
+
                         <strong id="windows-checked-count">--</strong>
+
                     </div>
+
                 </div>
+
 
                 <div class="windows-indicators">
+
                     <h4>Detected Restart Indicators</h4>
-                    <div id="windows-indicator-list" class="windows-indicator-list">
-                        <p class="small-label">Waiting for assessment data</p>
+
+                    <div id="windows-indicator-list"
+                         class="windows-indicator-list">
+
+                        <p class="small-label">
+                            Waiting for assessment data
+                        </p>
+
                     </div>
+
                 </div>
 
-                <div id="windows-restart-errors" class="windows-error-list"></div>
+
+                <div id="windows-restart-errors"
+                     class="windows-error-list">
+
+                </div>
 
             </div>
+
+
+            <!-- Windows Update History -->
 
             <div class="panel windows-panel">
 
                 <div class="panel-heading">
+
                     <h3>Recent Windows Update History</h3>
 
                     <select id="windows-history-filter"
                             class="dashboard-select"
                             aria-label="Filter Windows Update history">
+
                         <option value="all">All results</option>
+
                         <option value="Succeeded">Succeeded</option>
+
                         <option value="Failed">Failed</option>
+
                         <option value="other">Other results</option>
+
                     </select>
+
                 </div>
 
+
                 <div class="table-wrapper">
+
                     <table>
+
                         <thead>
+
                             <tr>
+
                                 <th>Update</th>
                                 <th>Date</th>
                                 <th>Operation</th>
                                 <th>Result</th>
+
                             </tr>
+
                         </thead>
 
+
                         <tbody id="windows-history-table">
+
                             <tr>
-                                <td colspan="4">Waiting for assessment data</td>
+
+                                <td colspan="4">
+                                    Waiting for assessment data
+                                </td>
+
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
 
+
                 <p class="small-label windows-history-note">
-                    Displays up to 30 recent history entries collected by the assessment.
+
+                    Displays up to 30 recent history entries
+                    collected by the assessment.
+
                 </p>
 
             </div>
 
+
             <div class="notice">
-                <strong>Windows Update assessment is read-only.</strong>
+
+                <strong>
+                    Windows Update assessment is read-only.
+                </strong>
+
                 <p>
                     Endpoint360 does not download or install updates,
                     change Windows Update settings or restart the computer.
                     Collection status does not establish patch compliance.
                 </p>
+
             </div>
 
         </section>
+
+
+        <!-- ==========================================
+             SOFTWARE INVENTORY
+             ========================================== -->
+
         <section id="software" class="dashboard-section">
+
             <div class="section-heading">
+
                 <div>
+
                     <h2>Software Inventory</h2>
-                    <p>Installed applications and available software updates</p>
+
+                    <p>
+                        Installed applications and available software updates
+                    </p>
+
                 </div>
+
             </div>
 
+
+            <!-- Installed Applications -->
+
             <div class="panel">
+
                 <div class="panel-heading">
+
                     <h3>Installed Applications</h3>
-                    <input
-                        id="software-search"
-                        class="dashboard-input"
-                        type="search"
-                        placeholder="Search application or publisher..."
-                        aria-label="Search installed software">
+
+                    <input id="software-search"
+                           class="dashboard-input"
+                           type="search"
+                           placeholder="Search application or publisher..."
+                           aria-label="Search installed software">
+
                 </div>
 
+
                 <div class="table-wrapper">
+
                     <table>
+
                         <thead>
+
                             <tr>
+
                                 <th>Application</th>
                                 <th>Version</th>
                                 <th>Publisher</th>
+
                             </tr>
+
                         </thead>
+
+
                         <tbody id="software-table-body">
+
                             <tr>
-                                <td colspan="3">Waiting for assessment data</td>
+
+                                <td colspan="3">
+                                    Waiting for assessment data
+                                </td>
+
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
 
+
+            <!-- Available Software Updates -->
+
             <div class="panel" style="margin-top: 18px;">
+
                 <div class="panel-heading">
+
                     <h3>Available Software Updates</h3>
-                    <span class="small-label">No automatic installation</span>
+
+                    <span class="small-label">
+                        No automatic installation
+                    </span>
+
                 </div>
 
+
                 <div class="table-wrapper">
+
                     <table>
+
                         <thead>
+
                             <tr>
+
                                 <th>Application</th>
                                 <th>Installed Version</th>
                                 <th>Available Version</th>
                                 <th>Status</th>
+
                             </tr>
+
                         </thead>
+
+
                         <tbody id="updates-table-body">
+
                             <tr>
-                                <td colspan="4">Waiting for assessment data</td>
+
+                                <td colspan="4">
+                                    Waiting for assessment data
+                                </td>
+
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
+
         </section>
 
-        <section id="recommendations" class="dashboard-section">
+
+        <!-- ==========================================
+             RECOMMENDATIONS
+             ========================================== -->
+
+        <section id="recommendations"
+                 class="dashboard-section">
+
             <div class="section-heading">
+
                 <div>
+
                     <h2>Recommendations</h2>
-                    <p>Prioritized assessment follow-up actions</p>
+
+                    <p>
+                        Prioritized assessment follow-up actions
+                    </p>
+
                 </div>
+
             </div>
+
 
             <div class="panel">
+
                 <div id="recommendations-list">
+
                     <p class="small-label">
-                        Recommendations will appear when supported findings
-                        are available from the assessment engine.
+
+                        Recommendations will appear when
+                        supported findings are available
+                        from the assessment engine.
+
                     </p>
+
                 </div>
+
             </div>
+
         </section>
+
+
+        <!-- ==========================================
+             ASSESSMENT REPORTS
+             ========================================== -->
 
         <section id="reports" class="dashboard-section">
+
             <div class="section-heading">
+
                 <div>
+
                     <h2>Assessment Reports</h2>
-                    <p>Review the latest assessment and export results</p>
+
+                    <p>
+                        Review the latest assessment and export results
+                    </p>
+
                 </div>
+
             </div>
+
 
             <div class="panel report-panel">
+
                 <div>
-                    <h3>Endpoint360 Combined Assessment</h3>
+
+                    <h3>
+                        Endpoint360 Combined Assessment
+                    </h3>
+
                     <p>
-                        Combined Python assessment report containing device
-                        inventory, Windows security, Windows updates and software information.
+                        Combined Python assessment report containing
+                        device inventory, Windows security,
+                        Windows updates and software information.
                     </p>
-                    <span id="report-status" class="status attention">
+
+                    <span id="report-status"
+                          class="status attention">
+
                         Waiting for report
+
                     </span>
+
                 </div>
+
 
                 <div class="report-actions">
-                    <button id="download-json" class="dashboard-button"
-                            type="button" disabled>
+
+                    <button id="download-json"
+                            class="dashboard-button"
+                            type="button"
+                            disabled>
+
                         Download JSON
+
                     </button>
+
                 </div>
+
             </div>
+
         </section>
 
+
+        <!-- ==========================================
+             APPLICATION FOOTER
+             ========================================== -->
+
         <footer class="main-footer">
-            <span>&copy; Nanobricks &mdash; Endpoint360</span>
-            <span>Technology Services | Security | Endpoint Visibility</span>
+
+            <span>
+                &copy; Nanobricks &mdash; Endpoint360
+            </span>
+
+            <span>
+                Technology Services | Security | Endpoint Visibility
+            </span>
+
         </footer>
 
     </main>
+
 </div>
 
+
+<!-- ==============================================
+     DASHBOARD JAVASCRIPT
+     ============================================== -->
+
 <script src="app.js"></script>
+
 <script src="compliance.js"></script>
+
 </body>
 </html>
-
-
