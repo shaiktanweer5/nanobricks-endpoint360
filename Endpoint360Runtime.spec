@@ -61,6 +61,8 @@ for filename in SCRIPT_FILES + DASHBOARD_FILES:
 # Dependencies used by dynamically executed scripts.
 
 HIDDEN_IMPORTS = [
+    "uuid",
+    "launch_endpoint360",
     "webbrowser",
     "ctypes",
     "winreg",

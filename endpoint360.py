@@ -620,7 +620,10 @@ def main():
     summary = create_assessment_summary(results)
 
     # Preserve the existing combined JSON structure.
+    from uuid import uuid4
+
     combined_report = {
+        "AssessmentId": str(uuid4()),
         "Product": "Nanobricks Endpoint360",
         "Version": VERSION,
         "ComputerName": platform.node(),

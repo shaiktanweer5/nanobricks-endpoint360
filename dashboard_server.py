@@ -192,6 +192,27 @@ def load_report_pair():
             "Report computer identities do not match."
         )
 
+    # Validate that both reports belong to the same assessment.
+
+    from launch_endpoint360 import validate_assessment_id
+
+    try:
+        assessment_id = validate_assessment_id(assessment)
+        compliance_id = validate_assessment_id(compliance)
+
+    except RuntimeError as error:
+        raise ValueError(str(error)) from error
+
+    if assessment_id != compliance_id:
+        raise ValueError(
+            "Assessment and compliance IDs do not match."
+        )
+
+    print(
+        f"Verified Assessment ID: {assessment_id}",
+        flush=True,
+    )
+
     source = compliance.get("SourceReport")
 
     if not isinstance(source, str) or not source:

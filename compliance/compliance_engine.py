@@ -2127,6 +2127,7 @@ def main():
             ).isoformat(),
             "AssessmentMode": "Read Only",
             "Baseline": BASELINE,
+            "AssessmentId": source.get("AssessmentId"),
             "SourceReport": str(source_path),
             "Summary": summary,
             "Checks": checks,

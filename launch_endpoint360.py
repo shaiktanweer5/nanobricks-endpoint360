@@ -251,6 +251,34 @@ def read_json_report(report_path):
 # RUN AND VERIFY ENDPOINT ASSESSMENT
 # --------------------------------------------------
 
+def validate_assessment_id(report):
+    """Validate and return the assessment UUID."""
+
+    from uuid import UUID
+
+    assessment_id = report.get("AssessmentId")
+
+    if not isinstance(assessment_id, str):
+        raise RuntimeError(
+            "Assessment ID is missing or invalid."
+        )
+
+    try:
+        parsed_id = UUID(assessment_id)
+
+    except ValueError as error:
+        raise RuntimeError(
+            "Assessment ID is not a valid UUID."
+        ) from error
+
+    if parsed_id.version != 4 or str(parsed_id) != assessment_id:
+        raise RuntimeError(
+            "Assessment ID must be a canonical UUID v4."
+        )
+
+    return assessment_id
+
+
 def run_assessment():
     """
     Run the assessment and determine whether
@@ -292,6 +320,10 @@ def run_assessment():
 
     summary = report.get("Summary")
     modules = report.get("Modules")
+
+    assessment_id = validate_assessment_id(report)
+
+    print(f"Assessment ID: {assessment_id}")
 
     if not isinstance(summary, dict):
 
@@ -479,6 +511,16 @@ def run_compliance(assessment_path, assessment_report):
         raise RuntimeError(
             "Compliance report computer identity does not match."
         )
+
+    assessment_id = validate_assessment_id(assessment_report)
+    compliance_id = validate_assessment_id(report)
+
+    if assessment_id != compliance_id:
+        raise RuntimeError(
+            "Compliance assessment ID does not match."
+        )
+
+    print("Compliance assessment ID verified.")
 
     # Verify that compliance evaluated the current assessment.
     source_report = report.get("SourceReport")
