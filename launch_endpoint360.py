@@ -925,7 +925,7 @@ def configure_logging():
     return logger
 
 
-def main():
+def run_application():
 
     logger = configure_logging()
 
@@ -1082,6 +1082,56 @@ def main():
 # --------------------------------------------------
 # START APPLICATION
 # --------------------------------------------------
+
+def main():
+    """Prevent overlapping Endpoint360 launcher sessions."""
+
+    import msvcrt
+
+    folder = (
+        Path(os.environ.get("LOCALAPPDATA") or Path.home())
+        / "Nanobricks"
+        / "Endpoint360"
+    )
+
+    folder.mkdir(parents=True, exist_ok=True)
+
+    lock_path = folder / "assessment.lock"
+
+    with lock_path.open("a+b") as lock:
+
+        if lock.seek(0, os.SEEK_END) == 0:
+            lock.write(b"\0")
+            lock.flush()
+
+        lock.seek(0)
+
+        try:
+            msvcrt.locking(
+                lock.fileno(),
+                msvcrt.LK_NBLCK,
+                1,
+            )
+
+        except OSError:
+            print(
+                "Unable to acquire the Endpoint360 session lock. "
+                "Another instance may already be running.",
+                flush=True,
+            )
+            return 1
+
+        try:
+            return run_application()
+
+        finally:
+            lock.seek(0)
+            msvcrt.locking(
+                lock.fileno(),
+                msvcrt.LK_UNLCK,
+                1,
+            )
+
 
 if __name__ == "__main__":
 
