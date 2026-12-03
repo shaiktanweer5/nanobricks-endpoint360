@@ -1,4 +1,4 @@
-# Nanobricks Endpoint360 Free v0.7.0
+# Nanobricks Endpoint360 Free v0.8.0
 
 Endpoint Security, Compliance and Device Visibility.
 

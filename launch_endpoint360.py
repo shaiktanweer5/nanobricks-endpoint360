@@ -971,11 +971,11 @@ def run_application():
 
     logger = configure_logging()
 
-    logger.info("Endpoint360 v0.7.0 started")
+    logger.info("Endpoint360 v0.8.0 started")
 
 
     print("=" * 55)
-    print(" NANOBRICKS ENDPOINT360 FREE v0.7.0")
+    print(" NANOBRICKS ENDPOINT360 FREE v0.8.0")
     print("=" * 55)
 
     print("Endpoint Security and Compliance Assessment")
