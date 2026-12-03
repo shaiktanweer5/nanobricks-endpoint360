@@ -32,5 +32,6 @@ dist/
 
 # Editors
 .vscode/
-.idea//build-test/
+.idea/
+/build-test/
 /dist-test/
