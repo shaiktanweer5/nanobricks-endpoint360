@@ -1038,7 +1038,7 @@ def main():
 
         logger.info("Stopped by user")
 
-        print("\\nEndpoint360 stopped by user.")
+        print("\nEndpoint360 stopped by user.")
 
 
         return 0

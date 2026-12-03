@@ -16,7 +16,6 @@ No Windows configuration changes are performed.
 
 import ctypes
 import json
-import os
 import socket
 import subprocess
 from datetime import datetime, timezone

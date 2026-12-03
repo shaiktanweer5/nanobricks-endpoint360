@@ -1,26 +1,22 @@
 ﻿
 """
-Nanobricks Endpoint360 Free
-Single-EXE entry point.
+Nanobricks Endpoint360
+Single-EXE application entry point.
 
-Purpose:
-1. Launch the Endpoint360 assessment.
-2. Run approved assessment modules.
-3. Start the local dashboard.
-4. Support PyInstaller one-file packaging.
+Executes approved application scripts using
+Python or the PyInstaller packaged runtime.
 """
 
 import os
 import runpy
 import sys
+
 from pathlib import Path
 
 
-# --------------------------------------------------
-# APPROVED APPLICATION SCRIPTS
-# --------------------------------------------------
+# Approved application scripts.
 
-ALLOWED_SCRIPTS = {
+ALLOWED_SCRIPTS = frozenset({
     "launch_endpoint360.py",
     "endpoint360.py",
     "compliance/compliance_engine.py",
@@ -32,95 +28,88 @@ ALLOWED_SCRIPTS = {
     "security/advanced_security.py",
     "health/device_health.py",
     "network/network_security.py",
-}
+})
 
-
-# --------------------------------------------------
-# LOCATE APPLICATION RESOURCES
-# --------------------------------------------------
 
 def application_root():
+    """Locate the trusted application directory."""
 
-    # Running directly through Python.
-    if not getattr(sys, "frozen", False):
-        return Path(__file__).resolve().parent
+    if getattr(sys, "frozen", False):
+        root = Path(sys._MEIPASS).resolve()
+    else:
+        root = Path(__file__).resolve().parent
 
-    # Child processes must use the same extracted
-    # application directory as the main process.
-    shared = os.environ.get(
-        "NANOBRICKS_ENDPOINT360_ROOT"
-    )
+    if not root.is_dir():
+        raise RuntimeError(
+            "Endpoint360 application directory is unavailable."
+        )
 
-    if shared:
-        shared_path = Path(shared).resolve()
+    return root
 
-        if shared_path.is_dir():
-            return shared_path
-
-    # PyInstaller one-file extraction directory.
-    return Path(sys._MEIPASS).resolve()
-
-
-ROOT = application_root()
-
-os.environ[
-    "NANOBRICKS_ENDPOINT360_ROOT"
-] = str(ROOT)
-
-os.chdir(ROOT)
-
-sys.path.insert(0, str(ROOT))
-
-
-# --------------------------------------------------
-# EXECUTE AN APPROVED SCRIPT
-# --------------------------------------------------
 
 def run_script(name):
+    """Execute only an approved application script."""
 
     name = Path(name).as_posix()
 
     if name not in ALLOWED_SCRIPTS:
-        raise SystemExit(
+        raise RuntimeError(
             f"Unsupported Endpoint360 module: {name}"
         )
 
-    script = ROOT / name
+    root = application_root()
+
+    script = (root / name).resolve()
+
+    # Prevent scripts from resolving outside the application.
+    if not script.is_relative_to(root):
+        raise RuntimeError(
+            "Invalid application script location."
+        )
 
     if not script.is_file():
-        raise SystemExit(
+        raise RuntimeError(
             f"Required application file missing: {name}"
         )
 
+    # Preserve application-relative resource paths.
+    os.chdir(root)
+
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+
+    # Preserve the script execution interface.
     sys.argv = [str(script)]
 
     runpy.run_path(
         str(script),
-        run_name="__main__"
+        run_name="__main__",
     )
 
 
-# --------------------------------------------------
-# APPLICATION STARTUP
-# --------------------------------------------------
-
 def main():
+    """Handle normal startup and internal module execution."""
 
-    # Internal subprocess execution.
-    if (
-        len(sys.argv) == 3
-        and sys.argv[1] == "--run-script"
-    ):
-        run_script(sys.argv[2])
+    arguments = sys.argv[1:]
+
+    if not arguments:
+        run_script("launch_endpoint360.py")
         return
 
-    # Normal double-click execution.
-    run_script("launch_endpoint360.py")
+    if len(arguments) == 2 and arguments[0] == "--run-script":
+        run_script(arguments[1])
+        return
 
+    raise RuntimeError(
+        "Unsupported Endpoint360 application arguments."
+    )
 
-# --------------------------------------------------
-# MAIN ENTRY POINT
-# --------------------------------------------------
 
 if __name__ == "__main__":
-    main()
+
+    try:
+        main()
+
+    except Exception as error:
+        print(f"Endpoint360 startup error: {error}")
+        sys.exit(1)

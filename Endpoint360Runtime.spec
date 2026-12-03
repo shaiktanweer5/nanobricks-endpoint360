@@ -2,72 +2,63 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 """
-Nanobricks Endpoint360 Free
-PyInstaller ONEFILE build.
+Nanobricks Endpoint360
+PyInstaller single-EXE build specification.
 """
 
 from pathlib import Path
 
 PROJECT = Path(SPECPATH).resolve()
 
+# Application and assessment scripts.
+
 SCRIPT_FILES = [
     "launch_endpoint360.py",
     "endpoint360.py",
     "dashboard_server.py",
+    "collector/system_inventory.py",
+    "security/windows_security.py",
+    "security/advanced_security.py",
+    "software/software_assessment.py",
+    "updates/windows_updates.py",
+    "health/device_health.py",
+    "network/network_security.py",
+    "compliance/compliance_engine.py",
 ]
 
-RESOURCE_FOLDERS = [
-    "collector",
-    "security",
-    "software",
-    "updates",
-    "health",
-    "network",
-    "compliance",
-    "dashboard",
+# Required dashboard resources.
+
+DASHBOARD_FILES = [
+    "dashboard/index.html",
+    "dashboard/style.css",
+    "dashboard/app.js",
+    "dashboard/compliance.js",
+    "dashboard/assets/nano-log.png",
 ]
+
+# Include only explicitly required files.
+# Reports, logs, caches and unrelated files are excluded.
 
 datas = []
 
-for name in SCRIPT_FILES:
-    path = PROJECT / name
-    if not path.is_file():
-        raise FileNotFoundError(path)
-    datas.append((str(path), "."))
+for filename in SCRIPT_FILES + DASHBOARD_FILES:
 
-for folder_name in RESOURCE_FOLDERS:
-    folder = PROJECT / folder_name
+    source = PROJECT / filename
 
-    if not folder.is_dir():
-        raise FileNotFoundError(folder)
+    if not source.is_file():
+        raise FileNotFoundError(
+            f"Required build resource missing: {filename}"
+        )
 
-    for path in folder.rglob("*"):
-        if not path.is_file():
-            continue
+    destination = str(
+        Path(filename).parent
+    )
 
-        relative = path.relative_to(PROJECT)
+    datas.append(
+        (str(source), destination)
+    )
 
-        # Reports are generated on the customer's computer.
-        # Never include development reports or caches.
-        if any(
-            part.lower() in {
-                "reports",
-                "__pycache__",
-                ".git",
-                "build",
-                "dist",
-            }
-            for part in relative.parts
-        ):
-            continue
-
-        if path.suffix.lower() in {".pyc", ".pyo"}:
-            continue
-
-        datas.append((
-            str(path),
-            str(relative.parent),
-        ))
+# Dependencies used by dynamically executed scripts.
 
 HIDDEN_IMPORTS = [
     "webbrowser",
@@ -85,8 +76,10 @@ HIDDEN_IMPORTS = [
     "logging.handlers",
 ]
 
+# Analyze application dependencies.
+
 a = Analysis(
-    ["build_entry.py"],
+    [str(PROJECT / "build_entry.py")],
     pathex=[str(PROJECT)],
     binaries=[],
     datas=datas,
@@ -99,6 +92,8 @@ a = Analysis(
 )
 
 pyz = PYZ(a.pure)
+
+# Generate a single Windows executable.
 
 exe = EXE(
     pyz,
